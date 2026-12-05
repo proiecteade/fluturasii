@@ -2109,12 +2109,17 @@ function viewMoney(){
   const bal = { cont:0, cash:0, adelina:0 };
   for (const r of rows) { const src = srcOf(r), dst = dstOf(r), v = +r.suma||0;
     if (r.tip === "in") bal[src] += v; else if (r.tip === "out") bal[src] -= v; else if (r.tip === "transfer") { bal[src] -= v; bal[dst] += v; } }
-  const shown = Object.keys(SURSE).filter(k => k !== "adelina" || rows.some(r => srcOf(r) === "adelina" || (r.tip === "transfer" && dstOf(r) === "adelina")));
   const r2 = n => Math.round(n*100)/100;
+  const shown = Object.keys(SURSE).filter(k => k !== "adelina" || r2(bal.adelina) !== 0);
+  const tot = r2(shown.reduce((a,k)=>a+bal[k],0));
+  const sub = { cont: TX("buget.din.cont","din care în cont"), cash: TX("buget.din.cash","din care cash la educatoare"), adelina: TX("buget.din.adelina","din care cash la Adelina") };
+  const noteOf = k => { const v = r2(bal[k]); if (v >= 0) return "";
+    if (k === "cont" && r2(bal.cash) >= -v) return '<div class="note">'+TX("buget.cont.minus","S-a plătit din cont în avans, din banii care sunt cash. Se echilibrează când se depune cash-ul în cont.")+'</div>';
+    return '<div class="note">'+TX("buget.minus","Lipsesc")+' '+lei(-v)+'</div>'; };
   let h = '<section><div class="sec-head"><div><h2>'+TX("buget.titlu","Bugetul grupei")+'</h2><div class="sub">'+TX("buget.sub","Tot ce s-a strâns și s-a cheltuit, la vedere pentru toți părinții.")+'</div></div>'
     + (cap.admin ? '<div class="row"><button class="btn small primary" data-a="finEdit" data-tip="in">'+ICON.plus+'Încasare</button><button class="btn small" data-a="finEdit" data-tip="out">'+ICON.plus+'Cheltuială</button><button class="btn small" data-a="finEdit" data-tip="transfer">'+ICON.plus+'Mutare cont ↔ cash</button></div>' : '') + '</div>';
-  h += '<div class="money" style="--n:'+shown.length+'"><div class="tile big"><div class="lab">Sold total</div><div class="val">'+lei(r2(shown.reduce((a,k)=>a+bal[k],0)))+'</div>'+(shown.some(k=>r2(bal[k])<0) ? '<div class="note big-note">După ce se dau înapoi banii avansați</div>' : '')+'</div>'
-    + shown.map(k => '<div class="tile"><div class="lab">'+SURSE[k].lung+'</div><div class="val'+(r2(bal[k])<0?' out':'')+'">'+lei(r2(bal[k]))+'</div>'+(r2(bal[k])<0 ? '<div class="note">Grupa are de dat înapoi '+lei(-r2(bal[k]))+'</div>' : '')+'</div>').join("") + '</div>'
+  h += '<div class="money" style="--n:'+shown.length+'"><div class="tile big"><div class="lab">'+TX("buget.total","Fondul grupei · total")+'</div><div class="val'+(tot<0?' out':'')+'">'+lei(tot)+'</div><div class="note big-note">'+TX("buget.total.nota","Banii grupei, fără plățile pentru comenzi și opționale")+'</div></div>'
+    + shown.map(k => '<div class="tile"><div class="lab">'+sub[k]+'</div><div class="val'+(r2(bal[k])<0?' out':'')+'">'+lei(r2(bal[k]))+'</div>'+noteOf(k)+'</div>').join("") + '</div>'
     + '<div class="money-sub num"><span>Strânși în total: <b class="in">'+lei(inn)+'</b></span><span>Cheltuiți în total: <b class="out">'+lei(out)+'</b></span></div></section>';
 
 
