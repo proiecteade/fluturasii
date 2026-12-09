@@ -2186,7 +2186,7 @@ function toArchive(){
 function pendingPays(){
   const out = [];
   for (const c of D.colecte.filter(c => !c.inchisa)) { const st = collStats(c); for (const k of sortedKids()) if (!st.ids.has(k.id) && declared(c.id, k.id)) out.push({ k: k.id, t: c.titlu, sum: c.suma, a: 'data-a="actGo" data-k="coll" data-id="'+esc(c.id)+'"' }); }
-  for (const C of D.comenzi) for (const r of D.comenzi_copii.filter(x => x.comanda_id === C.id && cmdDecl(x))) out.push({ k: r.copilId, t: (C.icon||"📚")+" "+C.titlu, sum: cmdSum(C, r), a: 'data-a="actGo" data-k="cmd" data-id="'+esc(C.id)+'"' });
+  for (const C of D.comenzi.filter(C => !arh(C))) for (const r of D.comenzi_copii.filter(x => x.comanda_id === C.id && cmdDecl(x))) out.push({ k: r.copilId, t: (C.icon||"📚")+" "+C.titlu, sum: cmdSum(C, r), a: 'data-a="actGo" data-k="cmd" data-id="'+esc(C.id)+'"' });
   for (const p of D.optional_prezente.filter(optDecl)) { const l = D.optional_luni.find(x => x.id === p.lunaId); if (!l) continue; const o = D.optionale.find(x => x.id === l.optionalId) || {}; out.push({ k: p.copilId, t: (o.nume||"Opțional")+' · '+lunaLabel(l.luna), sum: presSum(p) * (+l.pret||0), a: 'data-a="actGo" data-k="opt" data-id="'+esc(l.id)+'"' }); }
   return out;
 }
