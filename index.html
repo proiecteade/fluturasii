@@ -143,6 +143,8 @@ p,h1,h2,h3,h4,b,small,span{overflow-wrap:break-word}
 .chip.plain{background:var(--surface-2);color:var(--muted)}
 .chip.due{background:var(--wing-soft);color:var(--wing-ink)}
 .chip.due.hot{background:var(--amber-soft);color:var(--amber)}
+.termen-plata{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--wing-soft);color:var(--wing-ink);font-weight:800;font-size:13px}
+.termen-plata.hot{background:var(--amber-soft);color:var(--amber)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:12px;font-weight:800;font-size:14px;min-height:38px}
 .btn:hover{border-color:var(--ink)}
@@ -1067,6 +1069,9 @@ function lunaForm(id, optId){
     + '<label class="field" for="fl-l"><span>Luna</span><input class="inp" id="fl-l" name="luna" type="month" required value="'+esc(def)+'"'+(L?' disabled':'')+'></label></div>'
     + '<label class="field" for="fl-p"><span>Preț (lei) pe ședință sau pe zi</span><input class="inp num" id="fl-p" name="pret" type="number" min="0" step="0.01" inputmode="decimal" required value="'+esc(L ? L.pret : "")+'"></label>'
     + '<label class="field" for="fl-s"><span>Zilele cu ședințe (numerele zilelor, despărțite prin virgulă)</span><input class="inp" id="fl-s" name="sedinte" value="'+esc(ses.map(d => parseD(d) ? parseD(d).getDate() : d).join(", "))+'" placeholder="ex. 7, 14, 21, 28"></label>'
+    + (function(){ const O = D.optionale.find(o => o.id === (L ? L.optionalId : (optId || ui.opt))) || {}; if (O.direct && !(L && L.termen_plata)) return '';
+        const base = L && L.creat ? new Date(L.creat) : new Date(); const mx = new Date(base.getFullYear(), base.getMonth(), base.getDate()+7);
+        return '<label class="field" for="fl-t"><span>Termen de plată (cel mult 7 zile de la adăugare)</span><input class="inp" id="fl-t" name="termen_plata" type="date" max="'+isoOf(mx)+'" value="'+esc(L ? (L.termen_plata||"") : isoOf(mx))+'"></label>'; })()
     + '<p class="hint">Lasă gol dacă se plătește pe zile (ca la hrană): după salvare apeși pe numărul de zile al fiecărui copil și îl scrii. La ședințe, apeși pe bulinele copiilor ca să marchezi prezent / absent.</p>'
     + '<div class="acts"><button type="button" class="btn" data-a="close">Renunță</button><button class="btn primary" type="submit">Salvează</button></div></form>');
 }
@@ -1080,8 +1085,9 @@ async function saveLuna(fd){
   const id = L ? L.id : optId+"-"+luna;
   if (!L && D.optional_luni.some(x => x.id === id)) { toast("Luna asta există deja la acest opțional.", true); return false; }
   return write(async () => {
-    if (L) chk(await sb.from("optional_luni").update({ pret: +fd.pret || 0, sedinte }).eq("id", id));
-    else chk(await sb.from("optional_luni").insert({ id, optional_id: optId, luna, pret: +fd.pret || 0, sedinte }));
+    const tp = /^\d{4}-\d{2}-\d{2}$/.test(fd.termen_plata||"") ? { termen_plata: fd.termen_plata } : {};
+    if (L) chk(await sb.from("optional_luni").update(Object.assign({ pret: +fd.pret || 0, sedinte }, "termen_plata" in L ? tp : {})).eq("id", id));
+    else chk(await sb.from("optional_luni").insert(Object.assign({ id, optional_id: optId, luna, pret: +fd.pret || 0, sedinte }, tp)));
     const oldSes = L && Array.isArray(L.sedinte) ? L.sedinte : [];
     for (const k of sortedKids()) {
       const pid = id+"_"+k.id, p = D.optional_prezente.find(x => x.id === pid);
@@ -1609,7 +1615,7 @@ function myPay(){
   const me = ui.me, out = []; let total = 0;
   if (!isChild(me)) return { rows: out, total };
   for (const c of D.colecte) if (!collStats(c).ids.has(me) && !declared(c.id, me)) { total += +c.suma||0; out.push('<div role="button" tabindex="0" class="qrow pay" data-a="goCollTab" data-id="'+esc(c.id)+'"><span class="dot" style="background:var(--berry)"></span><span class="t"><b>'+esc(c.titlu)+'</b><span class="qsub"><span class="tag">Strângere de bani</span><small>Contribuție</small></span></span><span class="pright"><span class="pamt num">'+esc(lei(c.suma))+'</span>'+payBtn("colecta", c.id, true)+'</span></div>'); }
-  for (const o of optDues(me).filter(x => !optOk(x.p))) { total += o.sum; out.push('<div role="button" tabindex="0" class="qrow pay" data-a="goOpt" data-id="'+esc(o.l.id)+'"><span class="dot" style="background:var(--berry)"></span><span class="t"><b>'+esc((o.o.icon?o.o.icon+" ":"")+o.o.nume)+' · '+esc(lunaLabel(o.l.luna))+'</b><span class="qsub"><span class="tag">Opțional</span><small>'+o.n+' '+((o.l.sedinte||[]).length ? (o.n===1?'ședință':'ședințe') : (o.n===1?'zi':'zile'))+' × '+esc(lei(o.l.pret))+'</small></span></span><span class="pright"><span class="pamt num">'+esc(lei(o.sum))+'</span>'+payBtn("optional", o.l.id, true)+'</span></div>'); }
+  for (const o of optDues(me).filter(x => !optOk(x.p))) { total += o.sum; out.push('<div role="button" tabindex="0" class="qrow pay" data-a="goOpt" data-id="'+esc(o.l.id)+'"><span class="dot" style="background:var(--berry)"></span><span class="t"><b>'+esc((o.o.icon?o.o.icon+" ":"")+o.o.nume)+' · '+esc(lunaLabel(o.l.luna))+'</b><span class="qsub">'+termenPlataChip(o.l)+'<span class="tag">Opțional</span><small>'+o.n+' '+((o.l.sedinte||[]).length ? (o.n===1?'ședință':'ședințe') : (o.n===1?'zi':'zile'))+' × '+esc(lei(o.l.pret))+'</small></span></span><span class="pright"><span class="pamt num">'+esc(lei(o.sum))+'</span>'+payBtn("optional", o.l.id, true)+'</span></div>'); }
   for (const C of D.comenzi.filter(cmdVis)) { const r = cmdRec(C.id, me), sum = cmdSum(C, r); if (sum && !cmdOk(r)) { total += sum; out.push('<div role="button" tabindex="0" class="qrow pay" data-a="goCmd" data-id="'+esc(C.id)+'"><span class="dot" style="background:var(--berry)"></span><span class="t"><b>'+esc((C.icon||"📚")+" "+C.titlu)+'</b><span class="qsub"><span class="tag">'+(C.obligatoriu?'Pentru toți':'Opțional')+'</span><small>'+esc(cmdProds(C).filter(p => (r.produse||[]).includes(p.id)).map(p=>p.nume).join(" + "))+'</small></span></span><span class="pright"><span class="pamt num">'+esc(lei(sum))+'</span>'+payBtn("cmd", C.id, true)+'</span></div>'); } }
   return { rows: out, total };
 }
@@ -1883,6 +1889,14 @@ function collForm(id){
 /* ---------- Opționale ---------- */
 const lunaLabel = k => { const [y,m] = String(k).split("-"); return LUNI[+m-1] ? LUNI[+m-1]+" "+y : k; };
 const presSum = p => (Array.isArray(p.prezente) ? p.prezente : []).reduce((a,v)=>a+(+v?1:0),0);
+/* termen de plată la o lună de opțional (pus automat la 7 zile după ce se adaugă luna) */
+function termenPlata(l){
+  const d = parseD(l && l.termen_plata); if (!d) return null;
+  const t = parseD(todayStr()), n = Math.round((d - t) / 864e5);
+  const zi = ZILE[d.getDay()]+", "+fmtShort(l.termen_plata);
+  return { n, hot: n <= 1, scurt: n < 0 ? "termen depășit" : n === 0 ? "termen azi" : n === 1 ? "termen mâine" : "până pe "+fmtShort(l.termen_plata), lung: n < 0 ? "Termenul de plată a fost "+zi : n === 0 ? "Termen de plată: azi" : n === 1 ? "Termen de plată: mâine, "+zi : "Termen de plată: "+zi };
+}
+const termenPlataChip = l => { const t = termenPlata(l); return t ? '<span class="chip due'+(t.hot?' hot':'')+'" title="Termen de plată">📅 '+esc(t.scurt)+'</span>' : ''; };
 function optDues(me){
   const out = [];
   for (const p of D.optional_prezente.filter(x => x.copilId === me)) {
@@ -1908,7 +1922,8 @@ function dpCard(o, sel){
   let st = luni.length ? lunaLabel(luni[0].luna) : 'fără date încă', cls = '', dot = false;
   if (isChild(me) && luni.length) {
     const ds = optDues(me).filter(x => x.o.id === o.id), un = ds.filter(x => !optOk(x.p));
-    if (un.length) { dot = true; const sum = un.reduce((a,x)=>a+x.sum,0); st = (un.length === 1 ? lunaLabel(un[0].l.luna) : un.length+' luni')+' · '+lei(sum)+' de plată'; cls = 'due'; }
+    if (un.length) { dot = true; const sum = un.reduce((a,x)=>a+x.sum,0); const tp = un.map(x => termenPlata(x.l)).filter(Boolean).sort((a,b)=>a.n-b.n)[0];
+      st = (un.length === 1 ? lunaLabel(un[0].l.luna) : un.length+' luni')+' · '+lei(sum)+' de plată'+(tp ? ' · '+tp.scurt : ''); cls = 'due'; }
     else { const d0 = ds.find(x => x.l.id === luni[0].id); st = lunaLabel(luni[0].luna)+' · '+(d0 ? 'plătit ✓' : 'nimic de plată'); cls = 'ok'; }
   }
   return '<button type="button" class="dp-card'+(o.id === sel ? ' on' : '')+'" data-a="optSel" data-id="'+esc(o.id)+'" aria-pressed="'+(o.id === sel)+'">'+(dot ? '<span class="dp-dot" aria-label="De plată"></span>' : '')
@@ -1965,7 +1980,7 @@ function optDetail(O){
   const recs = D.optional_prezente.filter(p => p.lunaId === L.id).map(p => ({ p, k: kid(p.copilId), n: presSum(p) })).filter(r => r.k).sort((a,b)=>(a.k.ordine||0)-(b.k.ordine||0));
   const pret = +L.pret || 0; const total = recs.reduce((a,r)=>a+r.n*pret,0); const paid = recs.filter(r => cap.admin ? optConf(r.p) : optOk(r.p)).reduce((a,r)=>a+r.n*pret,0);
   const decl = recs.filter(r => optDecl(r.p) && r.n);
-  h += '</section><section class="optmonth" id="opt-'+esc(L.id)+'"><div class="sec-head"><div><h2>'+esc(O.icon||"")+' '+esc(O.nume)+' · '+esc(lunaLabel(L.luna))+'</h2><div class="sub">'+(ses.length ? ses.length+' ședințe: '+esc(ses.map(d=>parseD(d) ? parseD(d).getDate() : d).join(", "))+' '+esc(LUNI_S[(parseD(ses[0])||new Date()).getMonth()])+'. · '+esc(lei(pret))+' / ședință' : esc(lei(pret))+' / zi · după fișa de la grădiniță')+'</div></div>'
+  h += '</section><section class="optmonth" id="opt-'+esc(L.id)+'"><div class="sec-head"><div><h2>'+esc(O.icon||"")+' '+esc(O.nume)+' · '+esc(lunaLabel(L.luna))+'</h2><div class="sub">'+(ses.length ? ses.length+' ședințe: '+esc(ses.map(d=>parseD(d) ? parseD(d).getDate() : d).join(", "))+' '+esc(LUNI_S[(parseD(ses[0])||new Date()).getMonth()])+'. · '+esc(lei(pret))+' / ședință' : esc(lei(pret))+' / zi · după fișa de la grădiniță')+(termenPlata(L) && !arh(L) ? '<div class="termen-plata'+(termenPlata(L).hot?' hot':'')+'">📅 '+esc(termenPlata(L).lung)+'</div>' : '')+'</div></div>'
     + '<div class="row">'+linkBtn("deplata/"+sel+"/"+L.luna)+(cap.admin && hasArhCol("optional_luni") ? '<button class="btn small ghost" data-a="arhLuna" data-id="'+esc(L.id)+'">'+(arh(L) ? 'Scoate din arhivă' : (ui.confirm === "al"+L.id ? 'Sunt neplătiți · apasă iar' : '🗂️ Arhivează luna'))+'</button>' : '')+(cap.admin ? '<button class="btn small ghost" data-a="lunaEdit" data-id="'+esc(L.id)+'">'+ICON.pen+'Editează luna</button>' : '')+(cap.admin ? '<button class="btn small ghost danger" data-a="optDelLuna" data-id="'+esc(L.id)+'">'+(ui.confirm==="ol"+L.id?'Sigur? Apasă iar':'Șterge luna')+'</button>' : '') + '</div></div>';
   const mine = recs.find(r => r.p.copilId === ui.me);
   if (mine) h += '<div class="mestat '+(optOk(mine.p) || !mine.n ?'ok':'')+'" style="margin-bottom:14px"><span>'+esc(firstName(kidName(ui.me)))+': '+(ses.length ? mine.n+' din '+ses.length+' ședințe' : mine.n+' '+(mine.n===1?'zi':'zile')+' × '+esc(lei(pret)))+' · <b>'+esc(lei(mine.n*pret))+'</b>'+(mine.n ? (optOk(mine.p) ? ' · plătit ✓' : ' de plată') : ' · nimic de plată')+'</span>'+(mine.n && !mine.p.platit ? payBtn("optional", L.id, !mine.p.platit_declarat) : '')+'</div>';
