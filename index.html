@@ -598,6 +598,7 @@ button.kid:hover{background:var(--surface-2)}
 .amt.out{color:var(--berry)}
 .amt.mv{color:var(--muted)}
 .money-sub{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;color:var(--muted);font-weight:700;font-size:14px}
+.lrow a.bon{color:inherit;text-decoration:underline;text-decoration-color:var(--wing);text-underline-offset:3px}
 .money-sub .in{color:var(--meadow)} .money-sub .out{color:var(--berry)}
 .src{display:inline-block;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:800;margin-right:4px}
 .src.cont{background:var(--wing-soft);color:var(--wing-ink)}
@@ -2152,7 +2153,7 @@ function viewMoney(){
     const sub = [it ? it.titlu : "", r.copilId ? kidName(r.copilId) : ""].filter(Boolean).join(" · ");
     const src = srcOf(r); const where = r.tip === "transfer" ? SURSE[src].scurt+" → "+SURSE[dstOf(r)].scurt : SURSE[src].scurt;
     const cls = r.tip === "in" ? "in" : r.tip === "out" ? "out" : "mv"; const sign = r.tip === "in" ? "+" : r.tip === "out" ? "−" : "";
-    return '<div class="lrow"><span class="d num">'+esc(fmtShort(r.data))+'</span><span class="desc"><b>'+esc(r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani"))+'</b><small><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span>'+(sub?' '+esc(sub):'')+'</small></span><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span>'
+    return '<div class="lrow"><span class="d num">'+esc(fmtShort(r.data))+'</span><span class="desc"><b>'+(r.bon && /^(https?:\/\/|\/)/.test(r.bon) ? '<a class="bon" href="'+esc(r.bon)+'" target="_blank" rel="noopener" title="Vezi bonul">'+esc(r.descriere || "Cheltuială")+' 🧾</a>' : esc(r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani")))+'</b><small><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span>'+(sub?' '+esc(sub):'')+'</small></span><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span>'
       + (cap.admin && !r.grup ? '<button class="x" aria-label="Editează" title="Editează" data-a="finEdit" data-id="'+esc(r.id)+'">'+ICON.pen+'</button>' : (r.grup ? '<button class="x" aria-label="Vezi strângerea" title="Vezi strângerea" data-a="goColl" data-id="'+esc(r.colectaId)+'">'+ICON.list+'</button>' : '<span></span>')) + '</div>';
   }).join("") + '</div>';
   return h + '</section>';
@@ -2399,6 +2400,7 @@ function finForm(id, tip){
     + '<div class="grid2">'
     + '<label class="field" for="ff-s"><span>Sumă (lei)</span><input class="inp num" id="ff-s" name="suma" type="number" min="0" step="0.01" inputmode="decimal" required value="'+esc(v.suma||"")+'" autofocus></label></div>'
     + '<label class="field" for="ff-d"><span>Descriere</span><input class="inp" id="ff-d" name="descriere" maxlength="140" placeholder="ex. Baloți de paie, 4 buc." value="'+esc(v.descriere||"")+'"></label>'
+    + '<label class="field" for="ff-b"><span>Bon (link, opțional)</span><input class="inp" id="ff-b" name="bon" maxlength="500" inputmode="url" placeholder="ex. /img/bonuri/2026-12-02-boxa.jpg" value="'+esc(v.bon||"")+'"></label>'
     + '<div class="grid2"><label class="field" for="ff-dt"><span>Data</span><input class="inp" id="ff-dt" name="data" type="date" required value="'+esc(v.data||"")+'"></label>'
     + '<label class="field" for="ff-i"><span>Legat de item</span><select class="sel" id="ff-i" name="itemId"><option value="">Niciunul</option>'+its.map(i=>'<option value="'+esc(i.id)+'"'+(i.id===v.itemId?' selected':'')+'>'+esc(i.titlu)+'</option>').join("")+'</select></label></div>'
     + '<label class="field" for="ff-k"><span>De la copilul (opțional)</span><select class="sel" id="ff-k" name="copilId">'+kidOptions(v.copilId, "Nimeni anume")+'</select></label>'
@@ -2723,7 +2725,7 @@ document.addEventListener("submit", async e => {
       if (await write(db => db.doc("sectiuni/"+id).set(body), "Secțiune salvată")) closeModal();
     } else if (fid === "fFin") {
       const id = fd.id || newUuid(); const prev = D.financiar.find(r=>r.id===id) || {};
-      const body = { tip:fd.tip, sursa: SURSE[fd.sursa] ? fd.sursa : "cont", destinatie: fd.tip === "transfer" && SURSE[fd.destinatie] ? fd.destinatie : "", suma:+fd.suma||0, descriere:fd.descriere.trim(), data:fd.data, itemId:fd.itemId||"", copilId:fd.copilId||"", creat: prev.creat || now };
+      const body = { tip:fd.tip, sursa: SURSE[fd.sursa] ? fd.sursa : "cont", destinatie: fd.tip === "transfer" && SURSE[fd.destinatie] ? fd.destinatie : "", suma:+fd.suma||0, descriere:fd.descriere.trim(), data:fd.data, itemId:fd.itemId||"", copilId:fd.copilId||"", bon:(fd.bon||"").trim(), creat: prev.creat || now };
       if (await write(db => db.doc("financiar/"+id).set(body), "Salvat")) closeModal();
     } else if (fid === "fColl") {
       const id = fd.id || ("c"+uid()); const prev = D.colecte.find(x=>x.id===id) || {};
