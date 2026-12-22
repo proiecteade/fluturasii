@@ -103,7 +103,12 @@ button{cursor:pointer}
 @media (max-width:720px){
   .tabs{display:none}
   .top .wrap{padding-block:14px 14px}
-  .brand h1{font-size:26px}
+  .brand h1{font-size:22px}
+  .top > .wrap:first-child{flex-wrap:nowrap;padding-block:10px 10px;gap:10px}
+  .brand{flex:1 1 0}
+  .brand svg{width:40px;height:34px}
+  .brand p{display:none}
+  .hdr-acts{flex:none}
   .bottom-nav{display:grid;grid-template-columns:repeat(var(--n,4),1fr);position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 16px -14px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
   .bottom-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;font-size:12px;font-weight:800;color:var(--muted);border-top:3px solid transparent}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
@@ -232,9 +237,19 @@ p,h1,h2,h3,h4,b,small,span{overflow-wrap:break-word}
 .helpbtn:hover{background:color-mix(in srgb,var(--head-ink) 16%,transparent)}
 .bell{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid color-mix(in srgb,var(--head-ink) 25%,transparent);background:color-mix(in srgb,var(--head-ink) 8%,transparent);color:var(--head-ink);border-radius:999px;cursor:pointer}
 .bell[hidden]{display:none}
+.bd-next{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.bd-next li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.bd-next li.bd-eu{border-color:var(--wing)}
+.bd-next .cal{flex:none;width:46px;text-align:center;border-radius:10px;background:var(--wing-soft);padding:4px 0}
+.bd-next .cal .m{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--wing-ink)}
+.bd-next .cal .d{display:block;font-size:20px;font-weight:800}
+.bd-next .t{display:flex;flex-direction:column;min-width:0}
+.bd-next small{color:var(--muted);font-weight:600}
+.bd-cal{margin-bottom:14px}
 .bell:hover{background:color-mix(in srgb,var(--head-ink) 16%,transparent)}
 .bell .bdg{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--berry);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--head)}
 .bell .bdg.amb-b{background:var(--amber)}
+.bell .bdg.low{top:auto;bottom:-7px;right:auto;left:-8px}
 .act-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .act-head h3{margin:0}
 .act-pend{background:var(--amber-soft);border-radius:14px;padding:10px 10px 6px;margin-bottom:12px;display:grid;gap:4px}
@@ -256,6 +271,7 @@ p,h1,h2,h3,h4,b,small,span{overflow-wrap:break-word}
 .act-push .eyebrow{margin:0 0 4px}
 .act-push .hint{margin:0 0 8px}
 @media (max-width:420px){.helpbtn span{display:none}.helpbtn{width:42px;justify-content:center;padding:0}}
+@media (max-width:560px){#meBtn .lbl{display:none}#meBtn{padding:3px}}
 .guide-hint{background:var(--surface);border:1px solid var(--line)}
 .guide-hint .gh-ico{font-size:24px;line-height:1}
 .guide-hint .who{color:var(--wing-ink)}
@@ -602,6 +618,10 @@ button.kid:hover{background:var(--surface-2)}
 .amt.out{color:var(--berry)}
 .amt.mv{color:var(--muted)}
 .money-sub{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;color:var(--muted);font-weight:700;font-size:14px}
+.lmonth{display:flex;justify-content:space-between;padding:14px 4px 6px;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.lmonth .in{color:var(--meadow)}.lmonth .out{color:var(--berry)}
+.fin-f{margin:0 0 10px}
+.fin-nota{display:block;color:var(--muted);font-weight:600}
 .lrow a.bon{color:inherit;text-decoration:underline;text-decoration-color:var(--wing);text-underline-offset:3px}
 .money-sub .in{color:var(--meadow)} .money-sub .out{color:var(--berry)}
 .src{display:inline-block;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:800;margin-right:4px}
@@ -642,6 +662,10 @@ button.kid:hover{background:var(--surface-2)}
 .state h3{color:var(--ink);font-size:20px;margin-bottom:6px}
 .adminbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--lilac-soft);color:var(--lilac);border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px}
 .adminbar .row{gap:6px}
+.adminbar.slim{padding:6px 8px 6px 14px;font-size:13px}
+.adminbar.slim svg,.adminbar .btn svg{width:14px;height:14px}
+.asparent{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:40;background:var(--lilac);color:#fff;border-radius:999px;padding:6px 6px 6px 14px;font-weight:800;font-size:13px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px -8px rgba(0,0,0,.4)}
+.asparent button{border:0;border-radius:999px;background:#fff;color:var(--lilac);font-weight:800;padding:5px 10px;font-family:inherit;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .foot-note{color:var(--muted);font-size:12.5px;text-align:center;padding-block:10px 0;line-height:1.8}
 .linkbtn{border:0;background:none;padding:0;color:var(--muted);font-weight:800;text-decoration:underline;text-underline-offset:3px;font-size:12.5px}
@@ -896,7 +920,7 @@ const ui = {
   openC: new Set(), drafts: {}, notes: {}, qty: {}, confirm: null,
   loaded: new Set(), mode: "loading", replyTo: "", authorHash: "", adminEmail: ""
 };
-const cap = { db:null, admin:false, canWrite:true };
+const cap = { db:null, admin:false, isAdmin:false, canWrite:true };
 /* ---------- linkuri directe: #deplata/dans/2026-10, #evenimente/<id>, #buget/<strangere>, #ghid/<capitol> ---------- */
 const HASH_TAB = { zile:"zile", aniversari:"zile", acasa:"acasa", necesar:"necesar", evenimente:"evenimente", optionale:"optionale", "de-plata":"optionale", deplata:"optionale", buget:"bani", bani:"bani", ghid:"ghid" };
 const TAB_HASH = { bani:"buget", optionale:"deplata" };
@@ -1223,10 +1247,13 @@ function viewZile(){
   const ppl = bdPeople(), withD = ppl.filter(c => bdOf(c)), missing = ppl.filter(c => !bdOf(c));
   const byDay = {};
   for (const c of withD) for (const yy of [y0, y0+1]) { const d = bdIn(bdOf(c), yy); const k = isoOf(d); (byDay[k] = byDay[k] || []).push(c); }
-  let h = '<section><div class="sec-head"><div><h2>'+TX("zile.titlu","🎂 Zilele de naștere")+'</h2><div class="sub">'+TX("zile.sub","Copiii grupei și doamnele, în următoarele 12 luni.")+'</div></div></div>';
+  let h = '<section><div class="sec-head"><div><h2>'+TX("zile.titlu","Zile de naștere")+'</h2><div class="sub">'+TX("zile.sub","Copiii grupei și doamnele, în următoarele 12 luni.")+'</div></div></div>';
   const me = kid(ui.me);
   if (me) h += '<div class="bd-mine">'+avHtml(me.id)+'<span class="t">'+(bdOf(me) ? '<b>'+esc(isEdu(me) ? 'Ziua dumneavoastră' : 'Ziua lui '+firstName(me.nume))+':</b> '+esc(bdDayMonth(bdOf(me))) : '<b>'+esc(isEdu(me) ? 'Ziua dumneavoastră' : 'Ziua lui '+firstName(me.nume))+'</b> nu e completată încă')+'</span><button type="button" class="btn small'+(bdOf(me) ? ' ghost' : ' primary')+'" data-a="bdEdit" data-id="'+esc(me.id)+'">'+(bdOf(me) ? 'Schimbă' : 'Completează')+'</button></div>';
-  h += '<div class="bd-year">';
+  const nxt = Object.keys(byDay).filter(k => k >= t).sort().flatMap(k => byDay[k].map(c => ({ k, c }))).slice(0, 8);
+  if (nxt.length) h += '<div class="eyebrow" style="margin:4px 0 8px">'+TX("zile.urmeaza","Urmează")+'</div><ul class="bd-next">'+nxt.map(({ k, c }) => { const d = parseD(k), age = d.getFullYear() - bdOf(c).getFullYear(), n = Math.round((d - parseD(t)) / 864e5);
+      return '<li'+(c.id === ui.me ? ' class="bd-eu"' : '')+'><span class="cal"><span class="m">'+LUNI_S[d.getMonth()]+'</span><span class="d num">'+d.getDate()+'</span></span><span class="t"><b>'+(isEdu(c) ? '👩‍🏫 ' : '')+esc(c.nume)+'</b><small>'+(n === 0 ? 'azi' : n === 1 ? 'mâine' : 'peste '+n+' zile')+(!isEdu(c) && bdOf(c).getFullYear() > 1904 ? ' · împlinește '+age+' ani' : '')+'</small></span></li>'; }).join("")+'</ul>';
+  h += '<details class="all bd-cal"'+(ui.bdCal ? ' open' : '')+'><summary>Tot calendarul pe 12 luni</summary><div class="bd-year">';
   for (const { y, m } of months) {
     const first = new Date(y, m, 1), days = new Date(y, m+1, 0).getDate(), off = (first.getDay() + 6) % 7;
     let cells = '';
@@ -1243,7 +1270,7 @@ function viewZile(){
           return '<li'+(c.id === ui.me ? ' class="bd-eu"' : '')+(cap.admin ? ' role="button" tabindex="0" data-a="bdEdit" data-id="'+esc(c.id)+'"' : '')+'><span class="bd-dd num">'+(+k.slice(8))+'</span><span class="bd-nm">'+(isEdu(c) ? '👩‍🏫 ' : '')+esc(c.nume)+(bdHasAge(c) && age > 0 ? ' <small>· '+esc(aniTxt(age))+'</small>' : '')+'</span></li>'; }).join("")+'</ul>' : '')
       + '</div>';
   }
-  h += '</div>';
+  h += '</div></details>';
   if (missing.length) {
     h += '<div class="bd-miss"><div class="eyebrow">Încă necompletate: '+missing.length+' din '+ppl.length+'</div>'
       + (cap.admin ? '<div class="bd-chips">'+missing.map(c => '<button type="button" class="cmd-chip" data-a="bdEdit" data-id="'+esc(c.id)+'">'+(isEdu(c) ? '👩‍🏫 ' : '')+esc(c.nume)+'</button>').join("")+'</div><p class="hint">Apasă pe un nume ca să completezi tu data. Poți schimba orice dată apăsând pe ea în calendar.</p>'
@@ -1314,9 +1341,9 @@ async function checkAdmin(){
   const s = await sb.auth.getSession();
   const session = s && s.data && s.data.session;
   ui.adminEmail = session ? session.user.email : "";
-  if (!session) { cap.admin = false; return; }
+  if (!session) { cap.admin = cap.isAdmin = false; return; }
   const r = await sb.rpc("is_admin");
-  cap.admin = !!r.data;
+  cap.isAdmin = !!r.data; cap.admin = cap.isAdmin && !ui.asParent;
 }
 const gateOk = () => { if (LS.get("fl_ok") === "1") return true; try { return sessionStorage.getItem("fl_ok") === "1"; } catch(e){ return false; } };
 const gateNorm = v => String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
@@ -1383,7 +1410,7 @@ function toast(msg, err){
 }
 
 /* ---------- randare ---------- */
-const TABS = [["acasa","Acasă","home"],["necesar","Necesar","list"],["evenimente","Evenimente","cal"],["optionale","De plată","coin"],["bani","Bugetul grupei","wallet"],["zile","Zile de naștere","cake","Aniversări"]];
+const TABS = [["acasa","Acasă","home"],["necesar","Necesar","list"],["evenimente","Evenimente","cal"],["optionale","De plată","coin"],["bani","Bugetul grupei","wallet"],["zile","Zile de naștere","cake","Zile naștere"]];
 function render(){
   if (document.body.classList.contains("gated")) return;
   pending = false;
@@ -1408,16 +1435,17 @@ function render(){
   if (!kid(ui.me) && D.copii.length && !$("#modalRoot").innerHTML) setTimeout(() => { if (!kid(ui.me) && !$("#modalRoot").innerHTML) openPicker(null, true); }, 0);
   setTimeout(() => { if (routeTarget && document.getElementById(routeTarget)) { const t = routeTarget; routeTarget = ""; goTo(t); } }, 0);
   const html = ({ acasa: viewHome, necesar: viewNecesar, evenimente: viewEvents, optionale: viewOptionale, bani: viewMoney, zile: viewZile, ghid: viewGuide }[ui.tab] || viewHome)();
-  v.innerHTML = (cap.admin ? adminBar() : "") + html + '<p class="foot-note">'+TX("subsol","Bifele și comentariile se salvează automat și le văd toți părinții.")+' <button class="linkbtn" data-a="tab" data-k="ghid">Ghid de folosire</button><br>'+(cap.admin ? 'Ești logată ca administratoare ('+esc(ui.adminEmail)+'). <button class="linkbtn" data-a="logout">Ieși</button>' : '<button class="linkbtn" data-a="login">Administrare</button>')+'</p>';
+  v.innerHTML = (cap.admin ? adminBar() : "") + (cap.isAdmin && ui.asParent ? '<div class="asparent">Vezi ca părinte <button type="button" data-a="asParent">Înapoi la administrare</button></div>' : "") + html + '<p class="foot-note">'+TX("subsol","Bifele și comentariile se salvează automat și le văd toți părinții.")+' <button class="linkbtn" data-a="tab" data-k="ghid">Ghid de folosire</button><br>'+(cap.admin ? 'Ești logată ca administratoare ('+esc(ui.adminEmail)+'). <button class="linkbtn" data-a="logout">Ieși</button>' : '<button class="linkbtn" data-a="login">Administrare</button>')+'</p>';
 }
 
 function adminBar(){
+  if (!ui.admOpen && !ui.txEdit) return '<div class="adminbar slim"><span>'+ICON.pen+' Administrare</span><div class="row"><button class="btn small ghost" data-a="asParent">Vezi ca părinte</button><button class="btn small" data-a="admBar" aria-expanded="false">Deschide ▾</button></div></div>';
   return '<div class="adminbar"><span>Mod administrator · doar tu poți adăuga și edita</span><div class="row">'
     + '<button class="btn small" data-a="secEdit">'+ICON.plus+'Secțiune</button>'
     + '<button class="btn small" data-a="itemEdit">'+ICON.plus+'Item</button>'
     + '<button class="btn small" data-a="settings">Anunț și copii</button>'
-    + '<button class="btn small'+(ui.txEdit ? ' primary' : '')+'" data-a="txToggle" aria-pressed="'+!!ui.txEdit+'">✏️ Texte</button>'
-    + '<button class="btn small" data-a="admMore">⚙️ Mai mult</button></div>'
+    + '<button class="btn small'+(ui.txEdit ? ' primary' : '')+'" data-a="txToggle" aria-pressed="'+!!ui.txEdit+'">'+ICON.pen+'Texte</button>'
+    + '<button class="btn small" data-a="admMore">Mai mult…</button><button class="btn small ghost" data-a="asParent">Vezi ca părinte</button><button class="btn small ghost" data-a="admBar" aria-expanded="true">Strânge ▴</button></div>'
     + (ui.txEdit ? '<div class="txbar">✏️ Apasă pe orice text cu chenar punctat ca să-l schimbi. <button type="button" class="linkbtn" data-a="txList">Vezi toate textele</button> · <button type="button" class="linkbtn" data-a="txToggle">Gata</button></div>' : '')
     + '</div>';
 }
@@ -1457,8 +1485,8 @@ function viewHome(){
   if (!kid(ui.me)) h += '<button class="btn wingb" data-a="pick">'+ICON.user+'Alege copilul tău</button>';
   else {
     const pay = myPay();
-    if (pay.rows.length) h += '<div class="todo-grp"><div class="eyebrow pay-h">💳 De plătit<span class="num">'+esc(lei(pay.total))+'</span></div><div class="quick">'+pay.rows.join("")+'</div></div>';
-    h += '<div class="todo-grp"><div class="eyebrow">'+TX("acasa.todo.pregatit","📋 De pregătit și de adus")+'</div>'+(mineH.length ? '<div class="quick">'+mineH.join("")+'</div>' : '<div class="empty">'+TX("acasa.todo.gol","Nimic deschis pentru voi acum. Mulțumim!")+'</div>')+'</div>';
+    if (pay.rows.length) h += '<div class="todo-grp"><div class="eyebrow pay-h">De plătit<span class="num">'+esc(lei(pay.total))+'</span></div><div class="quick">'+pay.rows.join("")+'</div></div>';
+    h += '<div class="todo-grp"><div class="eyebrow">'+TX("acasa.todo.pregatit","De pregătit și de adus")+'</div>'+(mineH.length ? '<div class="quick">'+mineH.join("")+'</div>' : '<div class="empty">'+TX("acasa.todo.gol","Nimic deschis pentru voi acum. Mulțumim!")+'</div>')+'</div>';
   }
   if (kid(ui.me)) { const dn = myDone(); if (dn.length) h += '<details class="done-list"'+(ui.doneOpen ? ' open' : '')+'><summary class="eyebrow done-h">✓ Gata ('+dn.length+')</summary><div class="quick">'+dn.join("")+'</div></details>'; }
   h += '</section>';
@@ -1809,7 +1837,7 @@ function itemCard(it){
         body += '<form class="row" data-a="sign" data-id="'+esc(it.id)+'">'
           + (eds.length ? '<label class="sr" for="pf-'+esc(it.id)+'">Cine preia</label><select class="sel who" id="pf-'+esc(it.id)+'" name="pentru"><option value="'+esc(ui.me)+'">'+esc(isEdu(ui.me) ? kidName(ui.me) : firstName(kidName(ui.me)))+'</option>'+eds.filter(e=>e.id!==ui.me).map(e=>'<option value="'+esc(e.id)+'">👩‍🏫 '+esc(e.nume)+'</option>').join("")+'</select>' : '')
           + (showQty ? '<label class="sr" for="qt-'+esc(it.id)+'">Câte preiei</label><input class="inp num qty" id="qt-'+esc(it.id)+'" name="bucati" type="number" min="1" max="999" inputmode="numeric" placeholder="Câte?" value="'+esc(qv)+'">' : '')
-          + '<label class="sr" for="nt-'+esc(it.id)+'">Detalii</label><input class="inp" id="nt-'+esc(it.id)+'" name="nota" maxlength="140" placeholder="'+(tip==="single" ? 'Detalii (opțional)' : 'Ce aduci sau ce faci? (opțional)')+'" value="'+esc(ui.notes[it.id]||"")+'">'
+          + '<label class="sr" for="nt-'+esc(it.id)+'">Detalii</label><input class="inp" id="nt-'+esc(it.id)+'" name="nota" maxlength="140" placeholder="'+(tip==="single" ? 'Detalii (opțional)' : 'Ce aduci? (opțional)')+'" value="'+esc(ui.notes[it.id]||"")+'">'
           + '<button class="btn wingb small" type="submit">'+(tip==="single" ? 'Preiau' : 'Mă înscriu')+'</button></form>';
       } else body += '<div><button class="btn small" data-a="pick">Alege copilul ca să preiei</button></div>';
     }
@@ -1822,7 +1850,7 @@ function itemCard(it){
     const su = signups(it.id); const months = schoolMonths(); const cur = months[0] && months[0].key;
     body = '<div class="months">'+months.map(m => { const s = su.find(x=>x.cheie===m.key); const lbl = m.label + (m.y !== new Date().getFullYear() ? " "+m.y : "");
       return '<div class="month'+(m.key===cur?' now':'')+'"><span class="mn">'+esc(lbl)+'</span>'
-        + (s ? '<span class="who">'+esc(kidName(s.copilId))+'</span>'+facutBtn(s)+(isMine(s)&&w&&!s.facut_la?'<button class="x" aria-label="Eliberează luna" title="Eliberează luna" data-a="unsign" data-id="'+esc(s.id)+'">'+ICON.x+'</button>':'')
+        + (s ? '<span class="who">'+esc(kidName(s.copilId))+'</span>'+(m.key > cur && !s.facut_la ? '' : facutBtn(s))+(isMine(s)&&w&&!s.facut_la?'<button class="x" aria-label="Eliberează luna" title="Eliberează luna" data-a="unsign" data-id="'+esc(s.id)+'">'+ICON.x+'</button>':'')
              : '<span class="who free">liber</span>'+(w && kid(ui.me) ? '<button class="btn small" data-a="slot" data-id="'+esc(it.id)+'" data-key="'+m.key+'">Iau eu</button>' : ''))
         + '</div>'; }).join("")+'</div>';
     if (w && !kid(ui.me)) body += '<div><button class="btn small" data-a="pick">Alege copilul ca să iei o lună</button></div>';
@@ -1869,6 +1897,7 @@ function collCard(c){
   const nDecl = sortedKids().filter(k => !st.ids.has(k.id) && declared(c.id, k.id)).length;
   const nShown = cap.admin ? st.ids.size : st.ids.size + nDecl; const missing2 = sortedKids().filter(k => !st.ids.has(k.id) && (cap.admin || !declared(c.id, k.id)));
   return '<div class="ccard'+(c.inchisa?' closed':'')+'" id="coll-'+esc(c.id)+'"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><h4>'+esc(c.titlu)+'</h4>'
+    + (termenPlata({termen_plata:c.termen}) && !c.inchisa ? '<div class="termen-plata'+(termenPlata({termen_plata:c.termen}).hot?' hot':'')+'" style="margin:0 0 6px">📅 '+esc(termenPlata({termen_plata:c.termen}).lung)+'</div>' : '')
     + '<div class="hint">'+esc(fmtShort(c.data))+' · intră în '+esc(SURSE[srcOf(c)].scurt.toLowerCase())+(c.descriere ? ' · '+linkify(c.descriere) : '')+'</div></div><div class="row" style="gap:6px;flex:none"><span class="chip meadow">'+lei(c.suma)+' / copil</span>'+linkBtn("buget/"+c.id)+'</div></div>'
     + '<div class="count num" style="margin-top:10px"><span><b>'+nShown+'</b> din '+st.tot+' copii au trimis'+(cap.admin && nDecl ? ' · <span class="amb">'+nDecl+' de confirmat</span>' : '')+'</span><span>'+lei(r2g(st.got))+' din '+lei(r2g(st.target))+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>'
     + (isChild(ui.me) && !c.inchisa ? '<div class="mestat '+(meOk||meDecl?'ok':'')+'">'+(meOk ? 'Ai trimis contribuția pentru '+esc(firstName(kidName(ui.me)))+'. Mulțumim!' : meDecl ? '<span>Ai trimis contribuția pentru '+esc(firstName(kidName(ui.me)))+'. Mulțumim!</span>'+payBtn("colecta", c.id, false) : '<span>Încă n-a ajuns contribuția pentru '+esc(firstName(kidName(ui.me)))+': '+lei(c.suma)+'.</span>'+payBtn("colecta", c.id, true))+'</div>' : '')
@@ -1888,6 +1917,7 @@ function collForm(id){
     + '<label class="field" for="fc-src"><span>Banii intră în</span><select class="sel" id="fc-src" name="sursa">'+srcOptions(srcOf(v))+'</select></label></div>'
     + '<div class="grid2"><label class="field" for="fc-d"><span>Data anunțului</span><input class="inp" id="fc-d" name="data" type="date" required value="'+esc(v.data||"")+'"></label>'
     + '<label class="field" for="fc-ds"><span>Detalii (opțional)</span><input class="inp" id="fc-ds" name="descriere" maxlength="300" placeholder="ex. până pe 15 noiembrie" value="'+esc(v.descriere||"")+'"></label></div>'
+    + ('termen' in v || D.colecte.some(x => 'termen' in x) ? '<label class="field" for="fc-tm"><span>Termen de plată (opțional; cu o zi înainte, cei care n-au plătit primesc reminder)</span><input class="inp" id="fc-tm" name="termen" type="date" value="'+esc(v.termen||"")+'"></label>' : '')
     + ('loc' in v || D.colecte.some(x => 'loc' in x) ? '<label class="row" for="fc-loc" style="gap:8px;font-weight:700;font-size:14px"><input type="checkbox" id="fc-loc" name="loc"'+(v.loc==="optionale"?' checked':'')+'> Apare și la „De plată”</label>' : '')
     + (n ? '<p class="hint">Au trimis deja '+n+' copii. Dacă schimbi suma, contribuțiile deja notate rămân cu suma veche.</p>' : '')
     + '<div class="acts">'+(c?'<button type="button" class="btn danger left" data-a="delColl" data-id="'+esc(c.id)+'">'+(ui.confirm==="coll"+c.id?(n?'Șterge și cele '+n+' contribuții?':'Sigur? Apasă iar'):'Șterge')+'</button>':'')+'<button type="button" class="btn" data-a="close">Renunță</button><button class="btn primary" type="submit">Salvează</button></div>'
@@ -1949,7 +1979,7 @@ function dpRow(C, sel){
 function dpCollRow(c, sel){
   const me = ui.me; let pill = '';
   if (isChild(me)) pill = collStats(c).ids.has(me) ? '<span class="dp-pill k">✓ Plătit</span>' : declared(c.id, me) ? '<span class="dp-pill n">Trimis</span>' : c.inchisa ? '' : '<span class="dp-pill d">De plată</span>';
-  const st = collStats(c), sub = [lei(c.suma)+" / copil", (st.ids.size)+" din "+sortedKids().length+" au trimis"];
+  const st = collStats(c), tp = !c.inchisa && termenPlata({termen_plata:c.termen}), sub = [lei(c.suma)+" / copil", (st.ids.size)+" din "+sortedKids().length+" au trimis"].concat(tp ? [tp.scurt] : []);
   return '<button type="button" class="dp-row'+(c.id === sel ? ' on' : '')+'" data-a="optSel" data-id="'+esc(c.id)+'" aria-pressed="'+(c.id === sel)+'"><span class="dp-ic" aria-hidden="true">🪙</span><span class="dp-t"><b>'+esc(c.titlu)+'</b><small>'+esc(sub.join(" · "))+'</small></span>'+pill+'</button>';
 }
 function viewOptionale(){
@@ -1959,13 +1989,13 @@ function viewOptionale(){
   if (!opts.length && !cm.length && !D.colecte.length) return h + '<div class="empty">'+TX("deplata.gol","Nu sunt opționale încă.")+'</div></section>';
   const cols = D.colecte.slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
   const sel = opts.concat(cm, cols).some(o=>o.id===ui.opt) ? ui.opt : ""; const O = opts.find(o=>o.id===sel), CM = cm.find(c => c.id === sel), CO = cols.find(c => c.id === sel);
-  h += '<div class="dp-h"><h3>'+TX("deplata.lunare","🔁 Lunare")+'</h3>'+(cap.admin ? '<div class="row"><button class="btn small" data-a="lunaEdit">'+ICON.plus+'Lună nouă</button><button class="btn small" data-a="optImport">'+ICON.plus+'Excel</button><button class="btn small ghost" data-a="optEdit">'+ICON.plus+'Opțional</button></div>' : '')+'</div>';
+  h += '<div class="dp-h"><h3>'+TX("deplata.lunare","Lunare")+'</h3>'+(cap.admin ? '<div class="row"><button class="btn small" data-a="lunaEdit">'+ICON.plus+'Lună nouă</button><button class="btn small" data-a="optImport">'+ICON.plus+'Excel</button><button class="btn small ghost" data-a="optEdit">'+ICON.plus+'Opțional</button></div>' : '')+'</div>';
   h += opts.length ? '<div class="dp-cards">'+opts.map(o => dpCard(o, sel)).join("")+'</div>' : '<div class="empty">Nu sunt opționale lunare.</div>';
   h += O ? optDetail(O) : (opts.length ? '<p class="hint dp-tip">'+TX("deplata.tip","Apasă pe un opțional ca să vezi lunile, prezența și cine a plătit.")+'</p>' : '')+'</section>';
   const open = cm.filter(c => !c.inchisa && !arh(c)), done = cm.filter(c => c.inchisa || arh(c));
   const colOpen = cols.filter(c => !c.inchisa), colDone = cols.filter(c => c.inchisa);
   const rowsOpen = open.map(c => dpRow(c, sel)).concat(colOpen.map(c => dpCollRow(c, sel))), rowsDone = done.map(c => dpRow(c, sel)).concat(colDone.map(c => dpCollRow(c, sel)));
-  h += '<section class="dp-alte"><div class="dp-h"><h3>'+TX("deplata.alte","🧾 Alte plăți")+'</h3>'+(cap.admin ? '<div class="row"><button class="btn small" data-a="cmdEdit">'+ICON.plus+'Plată cu produse</button><button class="btn small" data-a="collEdit">'+ICON.plus+'Strângere</button></div>' : '')+'</div>';
+  h += '<section class="dp-alte"><div class="dp-h"><h3>'+TX("deplata.alte","Alte plăți")+'</h3>'+(cap.admin ? '<div class="row"><button class="btn small" data-a="cmdEdit">'+ICON.plus+'Plată cu produse</button><button class="btn small" data-a="collEdit">'+ICON.plus+'Strângere</button></div>' : '')+'</div>';
   h += rowsOpen.length ? '<div class="dp-rows">'+rowsOpen.join("")+'</div>' : '<div class="empty">'+TX("deplata.alte.gol","Nu sunt alte plăți deschise acum.")+'</div>';
   if (rowsDone.length) h += '<details class="all dp-done"'+((CM && done.includes(CM)) || (CO && CO.inchisa) ? ' open' : '')+'><summary>'+TX("deplata.incheiate","Încheiate")+' ('+rowsDone.length+')</summary><div class="dp-rows">'+rowsDone.join("")+'</div></details>';
   if (CO) { if (ui.tab === "optionale" && /^#(optionale|deplata|de-plata)/.test(location.hash)) syncHash("deplata/"+sel); return h + '</section><section class="optmonth"><div class="coll">'+collCard(CO)+'</div></section>'; }
@@ -2153,12 +2183,19 @@ function viewMoney(){
     else grouped.push(r);
   }
   for (const g of grouped) if (g.grup) g.descriere += " · "+g.n+(g.n===1?" copil":" copii");
-  if (rows.length) h += '<div class="ledger">' + grouped.map(r => {
+  const FF = { toate:"Toate", in:"Încasări", out:"Cheltuieli", cash:"Cash" }, ff = FF[ui.finF] ? ui.finF : "toate";
+  if (rows.length) h += '<div class="seg fin-f" role="group" aria-label="Filtru mișcări">'+Object.entries(FF).map(([k,l]) => '<button type="button" class="segb small'+(k===ff?' on':'')+'" data-a="finF" data-k="'+k+'" aria-pressed="'+(k===ff)+'">'+l+'</button>').join("")+'</div>';
+  const shownRows = grouped.filter(r => ff === "toate" || (ff === "cash" ? (srcOf(r) === "cash" || (r.tip === "transfer" && dstOf(r) === "cash")) : r.tip === ff));
+  let lastM = "";
+  if (rows.length) h += '<div class="ledger">' + (shownRows.length ? '' : '<div class="empty">Nicio mișcare de acest fel.</div>') + shownRows.map(r => {
+    const mk = String(r.data||"").slice(0,7); let mh = "";
+    if (mk !== lastM) { lastM = mk; const mt = shownRows.filter(x => String(x.data||"").slice(0,7) === mk); const net = mt.reduce((a,x)=>a+(x.tip==="in"?+x.suma:x.tip==="out"?-x.suma:0),0);
+      mh = '<div class="lmonth"><span>'+esc(lunaLabel(mk))+'</span><span class="num '+(net>=0?'in':'out')+'">'+(net>=0?'+':'−')+lei(Math.abs(net))+'</span></div>'; }
     const it = r.itemId ? D.itemi.find(i=>i.id===r.itemId) : null;
     const sub = [it ? it.titlu : "", r.copilId ? kidName(r.copilId) : ""].filter(Boolean).join(" · ");
     const src = srcOf(r); const where = r.tip === "transfer" ? SURSE[src].scurt+" → "+SURSE[dstOf(r)].scurt : SURSE[src].scurt;
     const cls = r.tip === "in" ? "in" : r.tip === "out" ? "out" : "mv"; const sign = r.tip === "in" ? "+" : r.tip === "out" ? "−" : "";
-    return '<div class="lrow"><span class="d num">'+esc(fmtShort(r.data))+'</span><span class="desc"><b>'+(r.bon && /^(https?:\/\/|\/)/.test(r.bon) ? '<a class="bon" href="'+esc(r.bon)+'" target="_blank" rel="noopener" title="Vezi bonul">'+esc(r.descriere || "Cheltuială")+' 🧾</a>' : esc(r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani")))+'</b><small><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span>'+(sub?' '+esc(sub):'')+'</small></span><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span>'
+    return mh + '<div class="lrow"><span class="d num">'+esc(fmtShort(r.data))+'</span><span class="desc"><b>'+(r.bon && /^(https?:\/\/|\/)/.test(r.bon) ? '<a class="bon" href="'+esc(r.bon)+'" target="_blank" rel="noopener" title="Vezi bonul">'+esc(r.descriere || "Cheltuială")+' 🧾</a>' : esc(r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani")))+'</b>'+(cap.admin && r.nota ? '<small class="fin-nota">📝 '+esc(r.nota)+'</small>' : '')+'<small><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span>'+(sub?' '+esc(sub):'')+'</small></span><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span>'
       + (cap.admin && !r.grup ? '<button class="x" aria-label="Editează" title="Editează" data-a="finEdit" data-id="'+esc(r.id)+'">'+ICON.pen+'</button>' : (r.grup ? '<button class="x" aria-label="Vezi strângerea" title="Vezi strângerea" data-a="goColl" data-id="'+esc(r.colectaId)+'">'+ICON.list+'</button>' : '<span></span>')) + '</div>';
   }).join("") + '</div>';
   return h + '</section>';
@@ -2201,7 +2238,7 @@ function paintBell(){
   b.hidden = !(cap.admin && ACT.ok);
   const n = actUnread().length, pp = cap.admin ? pendingPays().length : 0;
   b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
-    + (n ? '<span class="bdg">'+(n > 99 ? '99+' : n)+'</span>' : (pp ? '<span class="bdg amb-b">'+pp+'</span>' : ''));
+    + (n ? '<span class="bdg">'+(n > 99 ? '99+' : n)+'</span>' : '') + (pp ? '<span class="bdg amb-b'+(n ? ' low' : '')+'" title="Plăți de confirmat">'+pp+' 💳</span>' : '');
   b.setAttribute("aria-label", "Noutăți" + (n ? ": "+n+" necitite" : "") + (pp ? ", "+pp+" plăți de confirmat" : ""));
 }
 function openAct(){
@@ -2405,6 +2442,7 @@ function finForm(id, tip){
     + '<div class="grid2">'
     + '<label class="field" for="ff-s"><span>Sumă (lei)</span><input class="inp num" id="ff-s" name="suma" type="number" min="0" step="0.01" inputmode="decimal" required value="'+esc(v.suma||"")+'" autofocus></label></div>'
     + '<label class="field" for="ff-d"><span>Descriere</span><input class="inp" id="ff-d" name="descriere" maxlength="140" placeholder="ex. Baloți de paie, 4 buc." value="'+esc(v.descriere||"")+'"></label>'
+    + '<label class="field" for="ff-n"><span>Notă doar pentru tine (opțional; nu apare în listă la părinți)</span><input class="inp" id="ff-n" name="nota" maxlength="200" placeholder="ex. plătit de Adelina, de returnat" value="'+esc(v.nota||"")+'"></label>'
     + '<label class="field" for="ff-b"><span>Bon (link, opțional)</span><input class="inp" id="ff-b" name="bon" maxlength="500" inputmode="url" placeholder="ex. /img/bonuri/2026-12-02-boxa.jpg" value="'+esc(v.bon||"")+'"></label>'
     + '<div class="grid2"><label class="field" for="ff-dt"><span>Data</span><input class="inp" id="ff-dt" name="data" type="date" required value="'+esc(v.data||"")+'"></label>'
     + '<label class="field" for="ff-i"><span>Legat de item</span><select class="sel" id="ff-i" name="itemId"><option value="">Niciunul</option>'+its.map(i=>'<option value="'+esc(i.id)+'"'+(i.id===v.itemId?' selected':'')+'>'+esc(i.titlu)+'</option>').join("")+'</select></label></div>'
@@ -2451,6 +2489,8 @@ document.addEventListener("click", async e => {
     case "pick": openPicker(); break;
     case "me": openMe(); break;
     case "txToggle": ui.txEdit = !ui.txEdit; render(); break;
+    case "admBar": ui.admOpen = !ui.admOpen; render(); break;
+    case "asParent": ui.asParent = !ui.asParent; cap.admin = !!cap.isAdmin && !ui.asParent; ui.txEdit = false; paintBell(); render(); window.scrollTo(0,0); break;
     case "txEdit": e.preventDefault(); txForm(t.dataset.k); break;
     case "txList": txList(); break;
     case "txReset": { const k = t.dataset.k; const r = await sb.from("texte").delete().eq("cheie", k); if (r.error) toast("Nu s-a salvat.", true); else { await refetch("texte"); closeModal(); toast("Textul inițial a revenit"); } break; }
@@ -2529,10 +2569,11 @@ document.addEventListener("click", async e => {
       ui.confirm = null; await write(async db => { chk(await sb.from("optional_luni").delete().eq("id", id)); await refetch("optional_prezente"); await refetch("optional_luni"); }, "Luna a fost ștearsă"); break;
     case "pickIcon": { const inp = document.getElementById("fs-i"); if (inp) inp.value = t.dataset.v; break; }
     case "login": loginForm(); break;
-    case "logout": await sb.auth.signOut(); cap.admin = false; ui.adminEmail = ""; render(); toast("Ai ieșit din administrare"); break;
+    case "logout": await sb.auth.signOut(); cap.admin = cap.isAdmin = false; ui.asParent = false; ui.adminEmail = ""; render(); toast("Ai ieșit din administrare"); break;
     case "secEdit": secForm(id); break;
     case "itemEdit": itemForm(id, t.dataset.sec); break;
     case "finEdit": finForm(id, t.dataset.tip); break;
+    case "finF": ui.finF = t.dataset.k; render(); break;
     case "delItem":
       if (ui.confirm !== "item"+id) { ui.confirm = "item"+id; t.textContent = "Sigur? Apasă iar"; break; }
       await write(async db => { for (const s of D.inscrieri.filter(x=>x.itemId===id)) await db.doc("inscrieri/"+s.id).delete(); for (const c of D.comentarii.filter(x=>x.itemId===id)) await db.doc("comentarii/"+c.id).delete(); await db.doc("stari/"+id).delete(); await db.doc("itemi/"+id).delete(); }, "Item șters"); closeModal(); break;
@@ -2730,11 +2771,12 @@ document.addEventListener("submit", async e => {
       if (await write(db => db.doc("sectiuni/"+id).set(body), "Secțiune salvată")) closeModal();
     } else if (fid === "fFin") {
       const id = fd.id || newUuid(); const prev = D.financiar.find(r=>r.id===id) || {};
-      const body = { tip:fd.tip, sursa: SURSE[fd.sursa] ? fd.sursa : "cont", destinatie: fd.tip === "transfer" && SURSE[fd.destinatie] ? fd.destinatie : "", suma:+fd.suma||0, descriere:fd.descriere.trim(), data:fd.data, itemId:fd.itemId||"", copilId:fd.copilId||"", bon:(fd.bon||"").trim(), creat: prev.creat || now };
+      const body = { tip:fd.tip, sursa: SURSE[fd.sursa] ? fd.sursa : "cont", destinatie: fd.tip === "transfer" && SURSE[fd.destinatie] ? fd.destinatie : "", suma:+fd.suma||0, descriere:fd.descriere.trim(), data:fd.data, itemId:fd.itemId||"", copilId:fd.copilId||"", bon:(fd.bon||"").trim(), nota:(fd.nota||"").trim(), creat: prev.creat || now };
       if (await write(db => db.doc("financiar/"+id).set(body), "Salvat")) closeModal();
     } else if (fid === "fColl") {
       const id = fd.id || ("c"+uid()); const prev = D.colecte.find(x=>x.id===id) || {};
       const body = { titlu:fd.titlu.trim(), suma:+fd.suma||0, sursa: SURSE[fd.sursa] ? fd.sursa : "cont", data:fd.data, descriere:(fd.descriere||"").trim(), inchisa: !!prev.inchisa, creat: prev.creat || now };
+      if (D.colecte.some(x => 'termen' in x)) body.termen = /^\d{4}-\d{2}-\d{2}$/.test(fd.termen||"") ? fd.termen : "";
       if (D.colecte.some(x => 'loc' in x)) body.loc = fd.loc ? "optionale" : "";
       if (await write(db => db.doc("colecte/"+id).set(body), "Strângere salvată")) closeModal();
     } else if (fid === "fOpt") {
