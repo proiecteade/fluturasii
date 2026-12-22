@@ -102,10 +102,11 @@ button{cursor:pointer}
   .tabs{display:none}
   .top .wrap{padding-block:14px 14px}
   .brand h1{font-size:26px}
-  .bottom-nav{display:grid;grid-template-columns:repeat(var(--n,4),1fr);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(0,0,0,.35);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-  .bottom-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 7px;font-size:11.5px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent}
-  .bottom-nav button[aria-current="page"]{border-bottom-color:var(--wing)}
-  :root{--navh:62px}
+  .bottom-nav{display:grid;grid-template-columns:repeat(var(--n,4),1fr);position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 16px -14px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .bottom-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;font-size:12px;font-weight:800;color:var(--muted);border-top:3px solid transparent}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav button[aria-current="page"]{border-top-color:var(--wing)}
+  :root{--navh:0px}
   input,select,textarea,.sel,.inp,.ta{font-size:16px!important}
   .bottom-nav button svg{width:22px;height:22px}
   .bottom-nav button[aria-current="page"]{color:var(--ink)}
@@ -577,6 +578,7 @@ button.kid:hover{background:var(--surface-2)}
 .money{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(var(--n,2),minmax(0,1fr));gap:14px}
 .tile .note{font-size:12.5px;font-weight:700;color:var(--berry);margin-top:2px}
 .tile .note.big-note{color:var(--head-muted)}
+.tile .note.soft{color:var(--muted);font-weight:700}
 @media (max-width:720px){.money{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.money .big{grid-column:1/-1}}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
 .tile .lab{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
@@ -631,7 +633,7 @@ button.kid:hover{background:var(--surface-2)}
 .hint{font-size:13px;color:var(--muted);margin:0}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
-@media (max-width:720px){.toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:720px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .toast.err{background:var(--berry);color:#fff}
 
 .state{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px 22px;text-align:center;color:var(--muted);font-weight:600}
@@ -710,11 +712,11 @@ button.kid:hover{background:var(--surface-2)}
 .push-what{margin:6px 0 10px;padding-left:4px;list-style:none;display:flex;flex-direction:column;gap:6px;font-weight:700}
 
 /* făcut */
-.facut{display:inline-flex;align-items:center;gap:5px;flex:none;border:1.5px solid var(--meadow);background:transparent;color:var(--meadow);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-family:inherit;cursor:pointer}
+.facut{display:inline-flex;align-items:center;gap:5px;flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-family:inherit;cursor:pointer}
 .facut svg{width:14px;height:14px}
-.facut.on{background:var(--meadow-soft);border-color:transparent}
+.facut.on{background:var(--meadow-soft);border-color:transparent;color:var(--meadow)}
 span.facut.on{cursor:default}
-button.facut:not(.on):hover{background:var(--meadow-soft)}
+button.facut:not(.on):hover{border-color:var(--meadow);color:var(--meadow)}
 .month .facut{margin-left:auto}
 .qrow .facut{margin-left:auto;align-self:center}
 
@@ -842,7 +844,7 @@ const daysUntil = s => { const d = parseD(s); if(!d) return null; const t = pars
 const countdown = n => n==null ? "" : n===0 ? "Azi" : n===1 ? "Mâine" : n>1 ? "Peste "+n+" zile" : n===-1 ? "Ieri" : "Acum "+(-n)+" zile";
 const fmtLong = s => { const d = parseD(s); return d ? ZILE[d.getDay()]+", "+d.getDate()+" "+LUNI[d.getMonth()] : ""; };
 const fmtShort = s => { const d = parseD(s); return d ? d.getDate()+" "+LUNI_S[d.getMonth()]+"." : ""; };
-const lei = n => (Math.round((+n||0)*100)/100).toLocaleString("ro-RO",{maximumFractionDigits:2}) + " lei";
+const lei = n => { const v = Math.round((+n||0)*100)/100; return v.toLocaleString("ro-RO",{minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits:2}) + " lei"; };
 const ago = iso => {
   const d = new Date(iso); if (isNaN(d)) return "";
   const s = (Date.now()-d)/1000;
@@ -859,6 +861,7 @@ const firstName = name => { const p = String(name||"").split(" "); return p.leng
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 
 const ICON = {
+  coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
@@ -1378,7 +1381,7 @@ function toast(msg, err){
 }
 
 /* ---------- randare ---------- */
-const TABS = [["acasa","Acasă","home"],["necesar","Necesar","list"],["evenimente","Evenimente","cal"],["optionale","De plată","star"],["bani","Bugetul grupei","wallet"],["zile","Zile de naștere","cake","Aniversări"]];
+const TABS = [["acasa","Acasă","home"],["necesar","Necesar","list"],["evenimente","Evenimente","cal"],["optionale","De plată","coin"],["bani","Bugetul grupei","wallet"],["zile","Zile de naștere","cake","Aniversări"]];
 function render(){
   if (document.body.classList.contains("gated")) return;
   pending = false;
@@ -1446,18 +1449,6 @@ function viewHome(){
   if (D.setari.anunt) h += '<div class="notice">'+ICON.bell+'<div><div class="who">'+TX("acasa.anunt","Anunț")+'</div><p>'+linkify(D.setari.anunt)+'</p></div></div>';
   const t = todayStr();
   const up = D.sectiuni.filter(s => isEvent(s) && !arh(s) && s.data && secEnd(s) >= t).sort((a,b)=>a.data.localeCompare(b.data));
-  h += '<section><div class="sec-head"><div><h2>'+TX("acasa.evenimente.titlu","Evenimente următoare")+'</h2><div class="sub">'+TX("acasa.evenimente.sub","Ce urmează la grupă și cât e gata din pregătiri.")+'</div></div></div>';
-  if (!up.length) h += '<div class="empty">'+TX("evenimente.gol","Nu e niciun eveniment programat.")+'</div>';
-  else h += '<div class="timeline">' + up.map(s => {
-    const its = itemsOf(s.id).filter(i=>i.tip!=="info"); const tot = its.length; const done = its.filter(i=>i.status==="done").length;
-    const pct = tot ? Math.round(its.reduce((a,i)=>a+progressOf(i),0)/tot*100) : 0;
-    return '<div class="ev" role="button" tabindex="0" data-a="goSec" data-id="'+esc(s.id)+'">'+calTile(s)+'<div style="min-width:0"><h3>'+(s.icon ? '<span class="h-ico" aria-hidden="true">'+esc(s.icon)+'</span> ' : '')+esc(s.titlu)+'</h3><div class="when">'+whenLine(s)+'</div>'
-      + (tot ? '<div class="bar wing"><i style="width:'+pct+'%"></i></div><div class="prog num"><span>'+done+' din '+tot+' rezolvate</span><span>'+pct+'%</span></div>' : (itemsOf(s.id).length ? '<div class="prog info-line"><span>'+linkify(s.descriere || itemsOf(s.id).filter(i=>i.tip==="info").map(i=>i.titlu).join(" · "))+'</span></div>' : '<div class="prog"><span>Lista se completează</span></div>'))
-      + '</div></div>';
-  }).join("") + '</div>';
-  h += '</section>';
-
-  h += calendarCard();
   const mineH = myTodo(); const help = needsHelp();
   h += '<div class="two">';
   h += '<section><div class="sec-head"><div><h2>'+(kid(ui.me) ? TX("acasa.todo.titlu","Ce ai tu de făcut") : TX("acasa.todo.titlu0","Ce ai de făcut"))+'</h2><div class="sub">'+(kid(ui.me) ? 'Pentru '+esc(kidName(ui.me)) : 'Alege-ți copilul ca să vezi lista ta.')+'</div></div></div>';
@@ -1472,6 +1463,19 @@ function viewHome(){
   h += '<section><div class="sec-head"><div><h2>'+TX("acasa.ajutor.titlu","Unde e nevoie de ajutor")+'</h2><div class="sub">'+TX("acasa.ajutor.sub","Lucruri care nu au încă pe cineva.")+'</div></div></div>';
   h += help.length ? '<div class="quick">'+help.join("")+'</div>' : '<div class="empty">'+TX("acasa.ajutor.gol","Totul are pe cineva care se ocupă.")+'</div>';
   h += '</section></div>';
+  if (up.length) {
+  h += '<section><div class="sec-head"><div><h2>'+TX("acasa.evenimente.titlu","Evenimente următoare")+'</h2><div class="sub">'+TX("acasa.evenimente.sub","Ce urmează la grupă și cât e gata din pregătiri.")+'</div></div></div>';
+  if (up.length) h += '<div class="timeline">' + up.map(s => {
+    const its = itemsOf(s.id).filter(i=>i.tip!=="info"); const tot = its.length; const done = its.filter(i=>i.status==="done").length;
+    const pct = tot ? Math.round(its.reduce((a,i)=>a+progressOf(i),0)/tot*100) : 0;
+    return '<div class="ev" role="button" tabindex="0" data-a="goSec" data-id="'+esc(s.id)+'">'+calTile(s)+'<div style="min-width:0"><h3>'+(s.icon ? '<span class="h-ico" aria-hidden="true">'+esc(s.icon)+'</span> ' : '')+esc(s.titlu)+'</h3><div class="when">'+whenLine(s)+'</div>'
+      + (tot ? '<div class="bar wing"><i style="width:'+pct+'%"></i></div><div class="prog num"><span>'+done+' din '+tot+' rezolvate</span><span>'+pct+'%</span></div>' : (itemsOf(s.id).length ? '<div class="prog info-line"><span>'+linkify(s.descriere || itemsOf(s.id).filter(i=>i.tip==="info").map(i=>i.titlu).join(" · "))+'</span></div>' : '<div class="prog"><span>Lista se completează</span></div>'))
+      + '</div></div>';
+  }).join("") + '</div>';
+  h += '</section>';
+
+  }
+  h += calendarCard();
   return h;
 }
 function dayRel(d){ const x = parseD(d); if (!x) return ""; const t = parseD(todayStr()); const n = Math.round((x - t) / 86400000);
@@ -1795,7 +1799,7 @@ function itemCard(it){
     if (it.responsabil && kid(it.responsabil) && !su.some(s=>s.copilId===it.responsabil)) rows.unshift(personRow(it.responsabil, "", w && cap.admin ? '<button class="x" title="Retrage" aria-label="Retrage" data-a="clearResp" data-id="'+esc(it.id)+'">'+ICON.x+'</button>' : ''));
     if (tgt) { const pct = Math.min(100, taken/tgt*100); body += '<div><div class="count num"><span>Preluate <b>'+taken+'</b> din '+tgt+'</span><span>'+(taken>=tgt ? 'Complet' : 'Mai trebuie '+(tgt-taken))+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'; }
     body += rows.length ? '<div class="people">'+rows.join("")+'</div>' : '<div class="hint">'+(tip==="single" ? 'Nu s-a ocupat nimeni încă.' : 'Nu s-a înscris nimeni încă.')+'</div>';
-    if (w && it.status !== "done") {
+    if (w && it.status !== "done" && !paused(it)) {
       if (kid(ui.me)) {
         const showQty = tgt > 0 || tip === "single";
         const qv = ui.qty[it.id] != null ? ui.qty[it.id] : (tgt ? Math.max(1, tgt-taken) : "");
@@ -2130,12 +2134,11 @@ function viewMoney(){
   const tot = r2(shown.reduce((a,k)=>a+bal[k],0));
   const sub = { cont: TX("buget.din.cont","din care în cont"), cash: TX("buget.din.cash","din care cash la educatoare"), adelina: TX("buget.din.adelina","din care cash la Adelina") };
   const noteOf = k => { const v = r2(bal[k]); if (v >= 0) return "";
-    if (k === "cont" && r2(bal.cash) >= -v) return '<div class="note">'+TX("buget.cont.minus","S-a plătit din cont în avans, din banii care sunt cash. Se echilibrează când se depune cash-ul în cont.")+'</div>';
-    return '<div class="note">'+TX("buget.minus","Lipsesc")+' '+lei(-v)+'</div>'; };
+    return '<div class="note soft">'+TX("buget.avans","Plătit în avans; se acoperă din strângerea în curs.")+'</div>'; };
   let h = '<section><div class="sec-head"><div><h2>'+TX("buget.titlu","Bugetul grupei")+'</h2><div class="sub">'+TX("buget.sub","Tot ce s-a strâns și s-a cheltuit, la vedere pentru toți părinții.")+'</div></div>'
     + (cap.admin ? '<div class="row"><button class="btn small primary" data-a="finEdit" data-tip="in">'+ICON.plus+'Încasare</button><button class="btn small" data-a="finEdit" data-tip="out">'+ICON.plus+'Cheltuială</button><button class="btn small" data-a="finEdit" data-tip="transfer">'+ICON.plus+'Mutare cont ↔ cash</button></div>' : '') + '</div>';
-  h += '<div class="money" style="--n:'+shown.length+'"><div class="tile big"><div class="lab">'+TX("buget.total","Fondul grupei · total")+'</div><div class="val'+(tot<0?' out':'')+'">'+lei(tot)+'</div><div class="note big-note">'+TX("buget.total.nota","Banii grupei, fără plățile pentru comenzi și opționale")+'</div></div>'
-    + shown.map(k => '<div class="tile"><div class="lab">'+sub[k]+'</div><div class="val'+(r2(bal[k])<0?' out':'')+'">'+lei(r2(bal[k]))+'</div>'+noteOf(k)+'</div>').join("") + '</div>'
+  h += '<div class="money" style="--n:'+shown.length+'"><div class="tile big"><div class="lab">'+TX("buget.total","Fondul grupei · total")+'</div><div class="val">'+lei(tot)+'</div><div class="note big-note">'+TX("buget.total.nota","Banii grupei, fără plățile pentru comenzi și opționale")+'</div></div>'
+    + shown.map(k => '<div class="tile"><div class="lab">'+sub[k]+'</div><div class="val">'+lei(r2(bal[k]))+'</div>'+noteOf(k)+'</div>').join("") + '</div>'
     + '<div class="money-sub num"><span>Strânși în total: <b class="in">'+lei(inn)+'</b></span><span>Cheltuiți în total: <b class="out">'+lei(out)+'</b></span></div></section>';
 
 
