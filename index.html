@@ -82,6 +82,7 @@ button{cursor:pointer}
 /* Antet */
 .top{background:var(--head);color:var(--head-ink)}
 .top .wrap{display:flex;align-items:center;gap:14px;padding-block:18px 14px;flex-wrap:wrap}
+.top .wrap.tabwrap{padding-block:4px 0}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 240px}
 .brand svg{flex:none;width:52px;height:44px}
 .brand h1{font-size:30px;font-weight:800;letter-spacing:.2px}
@@ -814,7 +815,7 @@ details.done-list[open]>summary{margin-bottom:8px}
     </div>
     <div class="hdr-acts"><button class="bell" id="bellBtn" type="button" data-a="act" aria-label="Noutăți" hidden></button><button class="helpbtn" type="button" data-a="tab" data-k="ghid" aria-label="Ghid de folosire">?<span> Ghid</span></button><button class="me" id="meBtn" type="button" data-a="me"></button></div>
   </div>
-  <div class="wrap"><nav class="tabs" id="tabs" aria-label="Secțiuni"></nav></div>
+  <div class="wrap tabwrap"><nav class="tabs" id="tabs" aria-label="Secțiuni"></nav></div>
 </header>
 <nav class="bottom-nav" id="bnav" aria-label="Secțiuni"></nav>
 
