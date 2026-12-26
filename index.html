@@ -238,6 +238,7 @@ p,h1,h2,h3,h4,b,small,span{overflow-wrap:break-word}
 .bell{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid color-mix(in srgb,var(--head-ink) 25%,transparent);background:color-mix(in srgb,var(--head-ink) 8%,transparent);color:var(--head-ink);border-radius:999px;cursor:pointer}
 .bell[hidden]{display:none}
 .home-b{display:grid;gap:22px;max-width:720px}
+@media (min-width:900px){.home-b{grid-template-columns:minmax(0,3fr) minmax(0,2fr);max-width:none;column-gap:32px;align-items:start}.home-b>section{grid-column:1}.home-b>.next-s{grid-column:2;grid-row:1 / span 2}}
 .home-b .hello{margin:0 0 2px}
 .home-h{font-size:28px}
 .home-b .done-h{display:flex;gap:6px;align-items:center;color:var(--meadow);font-weight:800;font-size:14px;cursor:pointer;list-style:none}
@@ -1536,7 +1537,7 @@ function viewHome(){
   const t7 = new Date(); t7.setDate(t7.getDate()+7);
   let nx = calItems(t, isoOf(t7)), nxT = TX("acasa.7zile","Următoarele 7 zile");
   if (!nx.length) { const t60 = new Date(); t60.setDate(t60.getDate()+60); nx = calItems(t, isoOf(t60)).slice(0,3); nxT = TX("acasa.urmeaza","Ce urmează"); }
-  h += '<section><div class="sec-head"><div><h2>'+nxT+'</h2></div><button type="button" class="linkbtn" data-a="tab" data-k="evenimente">'+TX("acasa.totcal","Tot calendarul")+'</button></div>'
+  h += '<section class="next-s"><div class="sec-head"><div><h2>'+nxT+'</h2></div><button type="button" class="linkbtn" data-a="tab" data-k="evenimente">'+TX("acasa.totcal","Tot calendarul")+'</button></div>'
     + (nx.length ? '<ul class="crows">'+nx.map(calRow).join("")+'</ul>' : '<div class="empty">Nu e nimic programat.</div>') + '</section>';
   if (help.length) h += '<section class="help-box"><div class="sec-head"><div><h2>'+TX("acasa.ajutor.titlu2","Poți ajuta?")+'</h2><div class="sub">'+TX("acasa.ajutor.sub","Lucruri care nu au încă pe cineva.")+'</div></div></div><div class="quick">'+help.join("")+'</div></section>';
   h += '</div>';
@@ -2271,7 +2272,7 @@ function viewMoney(){
     const sub = [it ? it.titlu : "", r.copilId ? kidName(r.copilId) : ""].filter(Boolean).join(" · ");
     const src = srcOf(r); const where = r.tip === "transfer" ? SURSE[src].scurt+" → "+SURSE[dstOf(r)].scurt : SURSE[src].scurt;
     const cls = r.tip === "in" ? "in" : r.tip === "out" ? "out" : "mv"; const sign = r.tip === "in" ? "+" : r.tip === "out" ? "−" : "";
-    const full = r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani"), sp = splitDesc(full);
+    const full = r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani"), sp = r.grup && full.lastIndexOf(" · ") > 0 ? [full.slice(0, full.lastIndexOf(" · ")), full.slice(full.lastIndexOf(" · ")+3)] : splitDesc(full);
     const ttl = r.bon && /^(https?:\/\/|\/)/.test(r.bon) ? '<a class="bon" href="'+esc(r.bon)+'" target="_blank" rel="noopener" title="Vezi bonul">'+esc(sp[0])+'<span class="bon-i" aria-label="bon">'+ICON.receipt+'</span></a>' : esc(sp[0]);
     return mh + '<div class="lrow"><span class="desc" title="'+esc(full)+'"><b>'+ttl+'</b><small>'+esc([fmtShort(r.data), sp[1], sub].filter(Boolean).join(" · "))+'</small>'+(cap.admin && r.nota ? '<small class="fin-nota">📝 '+esc(r.nota)+'</small>' : '')+'</span><span class="amtc"><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span></span>'
       + (cap.admin && !r.grup ? '<button class="x" aria-label="Editează" title="Editează" data-a="finEdit" data-id="'+esc(r.id)+'">'+ICON.pen+'</button>' : (r.grup ? '<button class="x" aria-label="Vezi strângerea" title="Vezi strângerea" data-a="goColl" data-id="'+esc(r.colectaId)+'">'+ICON.list+'</button>' : '<span></span>')) + '</div>';
