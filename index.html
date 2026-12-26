@@ -237,6 +237,30 @@ p,h1,h2,h3,h4,b,small,span{overflow-wrap:break-word}
 .helpbtn:hover{background:color-mix(in srgb,var(--head-ink) 16%,transparent)}
 .bell{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid color-mix(in srgb,var(--head-ink) 25%,transparent);background:color-mix(in srgb,var(--head-ink) 8%,transparent);color:var(--head-ink);border-radius:999px;cursor:pointer}
 .bell[hidden]{display:none}
+.home-b{display:grid;gap:22px;max-width:720px}
+.home-b .hello{margin:0 0 2px}
+.home-h{font-size:28px}
+.home-b .done-h{display:flex;gap:6px;align-items:center;color:var(--meadow);font-weight:800;font-size:14px;cursor:pointer;list-style:none}
+.home-b .done-h svg{width:16px;height:16px}
+.help-box{background:var(--lilac-soft);border-radius:var(--r);padding:16px}
+.help-box h2{color:var(--lilac)}
+.crows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.crows li+li{border-top:1px solid var(--line)}
+.crow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 16px;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.crow:hover{background:var(--surface-2,#F4F8FC)}
+.crow.me{background:var(--wing-soft)}
+.cday{flex:none;width:44px;text-align:center;line-height:1.1}
+.cday .w{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--wing-ink)}
+.cday .d{display:block;font-family:var(--f-display);font-size:22px;font-weight:800}
+.cico svg{width:20px;height:20px;display:block}
+.k-ev .cico{color:var(--wing)}.k-vac .cico{color:var(--meadow)}.k-bd .cico{color:#C2410C}
+.crow .t{display:flex;flex-direction:column;min-width:0}
+.crow .t b{font-weight:800}
+.crow .t small{color:var(--muted);font-size:13px;font-weight:600}
+.cal-m{margin:16px 0 8px}
+.cal-f{margin:4px 0 0}
+.cal-past{margin-top:14px;display:inline-flex;gap:6px;align-items:center;font-weight:800}
+.cal-past svg{width:16px;height:16px}
 .bd-next{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .bd-next li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .bd-next li.bd-eu{border-color:var(--wing)}
@@ -607,7 +631,9 @@ button.kid:hover{background:var(--surface-2)}
 .tile .in{color:var(--meadow)}
 .tile .out{color:var(--berry)}
 .ledger{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.lrow{display:grid;grid-template-columns:88px 1fr auto auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.amtc{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.amtc .src{margin:0}
+.bon-i svg{width:14px;height:14px;margin-left:5px;vertical-align:-2px;color:var(--wing)}
 .lrow:first-child{border-top:0}
 .lrow .d{font-size:13px;color:var(--muted);font-weight:700}
 .lrow .desc{min-width:0}
@@ -617,8 +643,17 @@ button.kid:hover{background:var(--surface-2)}
 .amt.in{color:var(--meadow)}
 .amt.out{color:var(--berry)}
 .amt.mv{color:var(--muted)}
+.fund{background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px;display:grid;gap:12px;max-width:720px}
+.fund .lab{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#B9D3EE}
+.fund .val{font-family:var(--f-display);font-size:40px;font-weight:800;line-height:1.1;white-space:nowrap}
+.fund .fnote,.fund .fsum{font-size:13.5px;color:#DCE9F7;font-weight:600}
+.fund .fsum b{color:#fff}
+.fparts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.fparts>div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;min-width:0}
+.fparts b{font-size:18px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.fund{background:#1B3A5C}}
 .money-sub{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;color:var(--muted);font-weight:700;font-size:14px}
-.lmonth{display:flex;justify-content:space-between;padding:14px 4px 6px;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.lmonth{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--surface-2,#F4F8FC);border-top:1px solid var(--line);font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
 .lmonth .in{color:var(--meadow)}.lmonth .out{color:var(--berry)}
 .fin-f{margin:0 0 10px}
 .fin-nota{display:block;color:var(--muted);font-weight:600}
@@ -629,7 +664,7 @@ button.kid:hover{background:var(--surface-2)}
 .src.cash{background:var(--meadow-soft);color:var(--meadow)}
 .src.mv{background:var(--surface-2);color:var(--muted)}
 .src.adelina{background:var(--lilac-soft);color:var(--lilac)}
-@media (max-width:560px){.lrow{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.lrow .d{grid-column:1;grid-row:1}.lrow .x{grid-column:2;grid-row:1;justify-self:end}.lrow .desc{grid-column:1;grid-row:2}.lrow .amt{grid-column:2;grid-row:2;align-self:center}}
+@media (max-width:0px){.lrow{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.lrow .d{grid-column:1;grid-row:1}.lrow .x{grid-column:2;grid-row:1;justify-self:end}.lrow .desc{grid-column:1;grid-row:2}.lrow .amt{grid-column:2;grid-row:2;align-self:center}}
 .coll{display:grid;gap:12px}
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .ccard h4{font-size:17px;font-weight:700}
@@ -902,6 +937,9 @@ const ICON = {
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleY(-1)"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-8c1.7 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>',
   reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8L5 12l5 4"/><path d="M5 12h9a5 5 0 0 1 5 5v2"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
   cake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 2.5 1 3.5 0s2-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 12V8"/><path d="M12 3.5c.9 1 .9 2.2 0 3-.9-.8-.9-2 0-3z"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>'
 };
@@ -922,14 +960,15 @@ const ui = {
 };
 const cap = { db:null, admin:false, isAdmin:false, canWrite:true };
 /* ---------- linkuri directe: #deplata/dans/2026-10, #evenimente/<id>, #buget/<strangere>, #ghid/<capitol> ---------- */
-const HASH_TAB = { zile:"zile", aniversari:"zile", acasa:"acasa", necesar:"necesar", evenimente:"evenimente", optionale:"optionale", "de-plata":"optionale", deplata:"optionale", buget:"bani", bani:"bani", ghid:"ghid" };
-const TAB_HASH = { bani:"buget", optionale:"deplata" };
+const HASH_TAB = { zile:"zile", aniversari:"zile", calendar:"evenimente", acasa:"acasa", necesar:"necesar", evenimente:"evenimente", optionale:"optionale", "de-plata":"optionale", deplata:"optionale", buget:"bani", bani:"bani", ghid:"ghid" };
+const TAB_HASH = { bani:"buget", optionale:"deplata", evenimente:"calendar" };
 let routeTarget = "";
 function parseRoute(){
   let parts = []; try { parts = decodeURIComponent(location.hash.slice(1)).split("/").filter(Boolean); } catch(e){}
   if (parts[0] === "activitate") { ui.openAct = true; try { history.replaceState(null, "", "#"+(TAB_HASH[ui.tab]||ui.tab)); } catch(e){} setTimeout(() => { if (ACT.ok && ui.openAct) { ui.openAct = false; openAct(); } }, 0); return false; }
   const tab = HASH_TAB[parts[0]]; if (!tab) return false;
   ui.tab = tab; routeTarget = "";
+  if (tab === "zile") { ui.tab = "evenimente"; ui.calF = "zile"; } else if (tab === "evenimente") ui.calF = parts[1] ? "ev" : (parts[0] === "evenimente" ? "ev" : "toate");
   if (tab === "optionale") { ui.opt = parts[1] || ""; ui.optLuna = parts[1] && parts[2] ? parts[1]+"-"+parts[2] : ""; }
   else if ((tab === "necesar" || tab === "evenimente") && parts[1]) routeTarget = parts[2] ? "item-"+parts[2] : "sec-"+parts[1];
   else if (tab === "bani" && parts[1]) { ui.tab = "optionale"; ui.opt = parts[1]; routeTarget = "coll-"+parts[1]; }
@@ -937,6 +976,8 @@ function parseRoute(){
   return true;
 }
 function curPath(){
+  if (ui.tab === "evenimente" && ui.calF === "zile") return "zile";
+  if (ui.tab === "evenimente" && ui.calF === "ev") return "evenimente";
   let h = TAB_HASH[ui.tab] || ui.tab;
   if (ui.tab === "optionale" && ui.opt) { h += "/"+ui.opt; const l = D.optional_luni.find(x => x.id === ui.optLuna); if (l) h += "/"+l.luna; }
   return h;
@@ -1206,7 +1247,7 @@ function bdHome(){
       + '<p>'+(mine ? (isEdu(c) ? 'Toți Fluturașii vă urează o zi minunată! 💐' : 'Toți Fluturașii îți urează o zi minunată'+(bdHasAge(c) ? ' la '+esc(aniTxt(x.age)) : '')+'! 🦋')
         : 'Azi e ziua: <b>'+esc(c.nume)+'</b>'+(bdHasAge(c) ? ' · împlinește '+esc(aniTxt(x.age)) : '')+'.')+'</p></div></div>';
   }
-  if (soon.length) h += '<div class="bd-soon"><div class="eyebrow">'+TX("zile.urmeaza","🎈 Zile de naștere în următoarele 2 săptămâni")+'</div>'
+  if (false && soon.length) h += '<div class="bd-soon"><div class="eyebrow">'+TX("zile.urmeaza","🎈 Zile de naștere în următoarele 2 săptămâni")+'</div>'
     + soon.map(({ c, x }) => '<div role="button" tabindex="0" class="bd-row" data-a="tab" data-k="zile">'+avHtml(c.id)+'<span class="t"><b>'+esc(c.nume)+'</b><small>'+esc(ZILE[x.d.getDay()]+', '+bdDayMonth(x.d))+(bdHasAge(c) ? ' · împlinește '+esc(aniTxt(x.age)) : '')+'</small></span><span class="bd-n num">'+esc(countdown(x.n))+'</span></div>').join("")
     + '</div>';
   const me = kid(ui.me);
@@ -1410,9 +1451,10 @@ function toast(msg, err){
 }
 
 /* ---------- randare ---------- */
-const TABS = [["acasa","Acasă","home"],["necesar","Necesar","list"],["evenimente","Evenimente","cal"],["optionale","De plată","coin"],["bani","Bugetul grupei","wallet"],["zile","Zile de naștere","cake","Zile naștere"]];
+const TABS = [["acasa","Acasă","home"],["necesar","De adus","list"],["evenimente","Calendar","cal"],["optionale","Plăți","coin"],["bani","Buget","wallet"]];
 function render(){
   if (document.body.classList.contains("gated")) return;
+  if (ui.tab === "zile") { ui.tab = "evenimente"; ui.calF = "zile"; }
   pending = false;
   const me = kid(ui.me);
   $("#meBtn").innerHTML = me
@@ -1434,7 +1476,7 @@ function render(){
   }
   if (!kid(ui.me) && D.copii.length && !$("#modalRoot").innerHTML) setTimeout(() => { if (!kid(ui.me) && !$("#modalRoot").innerHTML) openPicker(null, true); }, 0);
   setTimeout(() => { if (routeTarget && document.getElementById(routeTarget)) { const t = routeTarget; routeTarget = ""; goTo(t); } }, 0);
-  const html = ({ acasa: viewHome, necesar: viewNecesar, evenimente: viewEvents, optionale: viewOptionale, bani: viewMoney, zile: viewZile, ghid: viewGuide }[ui.tab] || viewHome)();
+  const html = ({ acasa: viewHome, necesar: viewNecesar, evenimente: viewCalendar, optionale: viewOptionale, bani: viewMoney, zile: viewCalendar, ghid: viewGuide }[ui.tab] || viewHome)();
   v.innerHTML = (cap.admin ? adminBar() : "") + (cap.isAdmin && ui.asParent ? '<div class="asparent">Vezi ca părinte <button type="button" data-a="asParent">Înapoi la administrare</button></div>' : "") + html + '<p class="foot-note">'+TX("subsol","Bifele și comentariile se salvează automat și le văd toți părinții.")+' <button class="linkbtn" data-a="tab" data-k="ghid">Ghid de folosire</button><br>'+(cap.admin ? 'Ești logată ca administratoare ('+esc(ui.adminEmail)+'). <button class="linkbtn" data-a="logout">Ieși</button>' : '<button class="linkbtn" data-a="login">Administrare</button>')+'</p>';
 }
 
@@ -1480,32 +1522,24 @@ function viewHome(){
   const t = todayStr();
   const up = D.sectiuni.filter(s => isEvent(s) && !arh(s) && s.data && secEnd(s) >= t).sort((a,b)=>a.data.localeCompare(b.data));
   const mineH = myTodo(); const help = needsHelp();
-  h += '<div class="two">';
-  h += '<section><div class="sec-head"><div><h2>'+(kid(ui.me) ? TX("acasa.todo.titlu","Ce ai tu de făcut") : TX("acasa.todo.titlu0","Ce ai de făcut"))+'</h2><div class="sub">'+(kid(ui.me) ? 'Pentru '+esc(kidName(ui.me)) : 'Alege-ți copilul ca să vezi lista ta.')+'</div></div></div>';
+  const pay0 = kid(ui.me) ? myPay() : { rows: [], total: 0 }, nTodo = pay0.rows.length + mineH.length;
+  h += '<div class="home-b">';
+  h += '<section><div class="sec-head"><div>'+(kid(ui.me) ? '<div class="sub hello">Pentru '+esc(kidName(ui.me))+'</div>' : '')+'<h2 class="home-h">'+(!kid(ui.me) ? TX("acasa.todo.titlu0","Ce ai de făcut") : nTodo ? (nTodo === 1 ? 'Ai 1 lucru de făcut' : 'Ai '+nTodo+' lucruri de făcut') : TX("acasa.todo.zero","Ești la zi. Mulțumim!"))+'</h2>'+(kid(ui.me) ? '' : '<div class="sub">Alege-ți copilul ca să vezi lista ta.</div>')+'</div></div>';
   if (!kid(ui.me)) h += '<button class="btn wingb" data-a="pick">'+ICON.user+'Alege copilul tău</button>';
   else {
-    const pay = myPay();
+    const pay = pay0;
     if (pay.rows.length) h += '<div class="todo-grp"><div class="eyebrow pay-h">De plătit<span class="num">'+esc(lei(pay.total))+'</span></div><div class="quick">'+pay.rows.join("")+'</div></div>';
-    h += '<div class="todo-grp"><div class="eyebrow">'+TX("acasa.todo.pregatit","De pregătit și de adus")+'</div>'+(mineH.length ? '<div class="quick">'+mineH.join("")+'</div>' : '<div class="empty">'+TX("acasa.todo.gol","Nimic deschis pentru voi acum. Mulțumim!")+'</div>')+'</div>';
+    if (mineH.length) h += '<div class="todo-grp"><div class="eyebrow">'+TX("acasa.todo.pregatit","De pregătit și de adus")+'</div><div class="quick">'+mineH.join("")+'</div></div>';
   }
-  if (kid(ui.me)) { const dn = myDone(); if (dn.length) h += '<details class="done-list"'+(ui.doneOpen ? ' open' : '')+'><summary class="eyebrow done-h">✓ Gata ('+dn.length+')</summary><div class="quick">'+dn.join("")+'</div></details>'; }
+  if (kid(ui.me)) { const dn = myDone(); if (dn.length) h += '<details class="done-list"'+(ui.doneOpen ? ' open' : '')+'><summary class="done-h">'+ICON.check+(dn.length === 1 ? '1 lucru făcut deja' : dn.length+' lucruri făcute deja')+'</summary><div class="quick">'+dn.join("")+'</div></details>'; }
   h += '</section>';
-  h += '<section><div class="sec-head"><div><h2>'+TX("acasa.ajutor.titlu","Unde e nevoie de ajutor")+'</h2><div class="sub">'+TX("acasa.ajutor.sub","Lucruri care nu au încă pe cineva.")+'</div></div></div>';
-  h += help.length ? '<div class="quick">'+help.join("")+'</div>' : '<div class="empty">'+TX("acasa.ajutor.gol","Totul are pe cineva care se ocupă.")+'</div>';
-  h += '</section></div>';
-  if (up.length) {
-  h += '<section><div class="sec-head"><div><h2>'+TX("acasa.evenimente.titlu","Evenimente următoare")+'</h2><div class="sub">'+TX("acasa.evenimente.sub","Ce urmează la grupă și cât e gata din pregătiri.")+'</div></div></div>';
-  if (up.length) h += '<div class="timeline">' + up.map(s => {
-    const its = itemsOf(s.id).filter(i=>i.tip!=="info"); const tot = its.length; const done = its.filter(i=>i.status==="done").length;
-    const pct = tot ? Math.round(its.reduce((a,i)=>a+progressOf(i),0)/tot*100) : 0;
-    return '<div class="ev" role="button" tabindex="0" data-a="goSec" data-id="'+esc(s.id)+'">'+calTile(s)+'<div style="min-width:0"><h3>'+(s.icon ? '<span class="h-ico" aria-hidden="true">'+esc(s.icon)+'</span> ' : '')+esc(s.titlu)+'</h3><div class="when">'+whenLine(s)+'</div>'
-      + (tot ? '<div class="bar wing"><i style="width:'+pct+'%"></i></div><div class="prog num"><span>'+done+' din '+tot+' rezolvate</span><span>'+pct+'%</span></div>' : (itemsOf(s.id).length ? '<div class="prog info-line"><span>'+linkify(s.descriere || itemsOf(s.id).filter(i=>i.tip==="info").map(i=>i.titlu).join(" · "))+'</span></div>' : '<div class="prog"><span>Lista se completează</span></div>'))
-      + '</div></div>';
-  }).join("") + '</div>';
-  h += '</section>';
-
-  }
-  h += calendarCard();
+  const t7 = new Date(); t7.setDate(t7.getDate()+7);
+  let nx = calItems(t, isoOf(t7)), nxT = TX("acasa.7zile","Următoarele 7 zile");
+  if (!nx.length) { const t60 = new Date(); t60.setDate(t60.getDate()+60); nx = calItems(t, isoOf(t60)).slice(0,3); nxT = TX("acasa.urmeaza","Ce urmează"); }
+  h += '<section><div class="sec-head"><div><h2>'+nxT+'</h2></div><button type="button" class="linkbtn" data-a="tab" data-k="evenimente">'+TX("acasa.totcal","Tot calendarul")+'</button></div>'
+    + (nx.length ? '<ul class="crows">'+nx.map(calRow).join("")+'</ul>' : '<div class="empty">Nu e nimic programat.</div>') + '</section>';
+  if (help.length) h += '<section class="help-box"><div class="sec-head"><div><h2>'+TX("acasa.ajutor.titlu2","Poți ajuta?")+'</h2><div class="sub">'+TX("acasa.ajutor.sub","Lucruri care nu au încă pe cineva.")+'</div></div></div><div class="quick">'+help.join("")+'</div></section>';
+  h += '</div>';
   return h;
 }
 function dayRel(d){ const x = parseD(d); if (!x) return ""; const t = parseD(todayStr()); const n = Math.round((x - t) / 86400000);
@@ -1726,6 +1760,43 @@ function evLabel(s){ return (s.icon ? '<span class="ico" aria-hidden="true">'+es
 function evSelect(all){
   return '<label class="evsel" for="evsel"><span class="sr">Sari la eveniment</span><select class="sel" id="evsel" data-a="jumpSec"><option value="">Sari la eveniment…</option>'
     + (() => { const o = s => '<option value="'+esc(s.id)+'">'+esc((s.icon ? s.icon+'  ' : '')+s.titlu+' · '+(s.data ? fmtSecShort(s) : 'tot anul'))+'</option>'; const isOld = s => (s.data && secEnd(s) < todayStr()) || arh(s); const a = all.filter(s => !isOld(s)), b = all.filter(isOld); return a.map(o).join("") + (b.length ? '<optgroup label="Evenimente trecute">'+b.map(o).join("")+'</optgroup>' : ''); })()+'</select></label>';
+}
+function calItems(from, to){
+  const out = [], t = todayStr(), P = AN_SCOLAR.perioade;
+  const inCurs = iso => { const wd = parseD(iso).getDay(); return wd !== 0 && wd !== 6 && P.some(p => p.tip === "curs" && iso >= p.s && iso <= p.e); };
+  for (const s of D.sectiuni) if (isEvent(s) && !arh(s) && s.data && secEnd(s) >= from && s.data <= to) {
+    const end = s.data_pana && s.data_pana > s.data ? s.data_pana : "";
+    out.push({ d: s.data < from ? from : s.data, k:"ev", t: (s.icon ? s.icon+" " : "")+s.titlu, sub: (end ? fmtRange(s.data, end) : fmtLong(s.data))+(s.ora && s.ora !== "tbd" ? ", ora "+s.ora : ""), a:'data-a="goSec" data-id="'+esc(s.id)+'"' });
+  }
+  for (const p of P) if (p.tip === "vac" && p.e >= from && p.s <= to) out.push({ d: p.s < from ? from : p.s, k:"vac", t: p.n, sub: (p.s <= t ? "Acum · " : "")+fmtRange(p.s, p.e), a:'data-a="calF" data-k="libere"' });
+  for (const l of AN_SCOLAR.libere) if (l.d >= from && l.d <= to && inCurs(l.d)) out.push({ d: l.d, k:"vac", t: l.n, sub: "Zi liberă, nu ducem copiii", a:'data-a="calF" data-k="libere"' });
+  for (const c of bdPeople()) { const x = nextBd(c); if (!x) continue; const iso = isoOf(x.d);
+    if (iso >= from && iso <= to) out.push({ d: iso, k:"bd", t: (isEdu(c) ? "👩‍🏫 " : "")+c.nume, sub: "Zi de naștere"+(bdHasAge(c) ? " · împlinește "+aniTxt(x.age) : ""), a:'data-a="calF" data-k="zile"', me: c.id === ui.me }); }
+  return out.sort((a,b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k));
+}
+const CAL_ICO = { ev:"cal", vac:"sun", bd:"cake" };
+function calRow(x){
+  const d = parseD(x.d), n = daysUntil(x.d);
+  return '<li><button type="button" class="crow k-'+x.k+(x.me ? ' me' : '')+'" '+x.a+'><span class="cday"><span class="w">'+(n === 0 ? 'azi' : n === 1 ? 'mâine' : ZILE_S[d.getDay()])+'</span><span class="d num">'+d.getDate()+'</span></span><span class="cico" aria-hidden="true">'+ICON[CAL_ICO[x.k]]+'</span><span class="t"><b>'+esc(x.t)+'</b><small>'+esc(x.sub)+'</small></span></button></li>';
+}
+function calList(items){
+  let h = "", lastM = "";
+  for (const x of items) { const mk = x.d.slice(0,7); if (mk !== lastM) { if (lastM) h += '</ul>'; lastM = mk; h += '<div class="eyebrow cal-m">'+esc(lunaLabel(mk))+'</div><ul class="crows">'; } h += calRow(x); }
+  return h ? h + '</ul>' : '';
+}
+function viewCalendar(){
+  const F = { toate:"Toate", ev:"Evenimente", libere:"Zile libere", zile:"Zile de naștere" }, f = F[ui.calF] ? ui.calF : "toate";
+  let h = '<section class="cal-head"><div class="sec-head"><div><h2>'+TX("cal.titlu","Calendar")+'</h2><div class="sub">'+TX("cal.sub","Tot ce urmează la grupă, într-un singur loc.")+'</div></div></div>'
+    + '<div class="seg cal-f" role="group" aria-label="Ce vezi în calendar">'+Object.entries(F).map(([k,l]) => '<button type="button" class="segb'+(k===f?' on':'')+'" data-a="calF" data-k="'+k+'" aria-pressed="'+(k===f)+'">'+l+'</button>').join("")+'</div></section>';
+  if (f === "ev") return h + viewEvents();
+  if (f === "libere") return h + calendarCard();
+  if (f === "zile") return h + viewZile();
+  const t = todayStr(), end = new Date(); end.setMonth(end.getMonth()+6);
+  const items = calItems(t, isoOf(end));
+  h += '<section>' + (items.length ? calList(items) : '<div class="empty">Nu e nimic programat în următoarele luni.</div>');
+  const past = eventLists().past.length;
+  if (past) h += '<button type="button" class="linkbtn cal-past" data-a="calF" data-k="ev">'+ICON.chevron+'Evenimente trecute ('+past+')</button>';
+  return h + '</section>';
 }
 function viewEvents(){
   const { up, nodate, recent, past } = eventLists();
@@ -2154,6 +2225,10 @@ function renderImportPreview(){
     + (Object.values(used).some(n=>n>1) ? '<p class="gate-err">Un copil apare de două ori. Corectează rândurile marcate.</p>' : '');
   const b = document.getElementById("impSave"); if (b) b.disabled = Object.values(used).some(n=>n>1);
 }
+const splitDesc = d => { d = String(d||""); let m = d.match(/^(.{3,}?)\s*\((.+)\)\s*(?:·\s*(.*))?$/); if (m) return [m[1].trim(), [m[2], m[3]].filter(Boolean).join(" · ")];
+  m = d.match(/^(.{3,}?)\s+·\s+(.+)$/); if (m) return [m[1].trim(), m[2].trim()];
+  m = d.match(/^(.{3,}?)\s+-\s+(.+)$/); if (m && m[1].length <= 24) return [m[1].trim(), m[2].trim()];
+  return [d, ""]; };
 function viewMoney(){
   const rows = D.financiar.slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)) || String(b.creat).localeCompare(String(a.creat)));
   const inn = rows.filter(r=>r.tip==="in").reduce((a,r)=>a+(+r.suma||0),0);
@@ -2169,9 +2244,10 @@ function viewMoney(){
     return '<div class="note soft">'+TX("buget.avans","Plătit în avans; se acoperă din strângerea în curs.")+'</div>'; };
   let h = '<section><div class="sec-head"><div><h2>'+TX("buget.titlu","Bugetul grupei")+'</h2><div class="sub">'+TX("buget.sub","Tot ce s-a strâns și s-a cheltuit, la vedere pentru toți părinții.")+'</div></div>'
     + (cap.admin ? '<div class="row"><button class="btn small primary" data-a="finEdit" data-tip="in">'+ICON.plus+'Încasare</button><button class="btn small" data-a="finEdit" data-tip="out">'+ICON.plus+'Cheltuială</button><button class="btn small" data-a="finEdit" data-tip="transfer">'+ICON.plus+'Mutare cont ↔ cash</button></div>' : '') + '</div>';
-  h += '<div class="money" style="--n:'+shown.length+'"><div class="tile big"><div class="lab">'+TX("buget.total","Fondul grupei · total")+'</div><div class="val">'+lei(tot)+'</div><div class="note big-note">'+TX("buget.total.nota","Banii grupei, fără plățile pentru comenzi și opționale")+'</div></div>'
-    + shown.map(k => '<div class="tile"><div class="lab">'+sub[k]+'</div><div class="val">'+lei(r2(bal[k]))+'</div>'+noteOf(k)+'</div>').join("") + '</div>'
-    + '<div class="money-sub num"><span>Strânși în total: <b class="in">'+lei(inn)+'</b></span><span>Cheltuiți în total: <b class="out">'+lei(out)+'</b></span></div></section>';
+  const sub2 = { cont: TX("buget.cont2","În cont"), cash: TX("buget.cash2","Cash la doamna educatoare"), adelina: TX("buget.adelina2","Cash la Adelina") };
+  h += '<div class="fund"><div class="lab">'+TX("buget.total2","Fondul grupei")+'</div><div class="val num">'+lei(tot)+'</div><div class="fnote">'+(tot < 0 ? TX("buget.avans","Plătit în avans; se acoperă din strângerea în curs.") : TX("buget.total.nota","Banii grupei, fără plățile pentru comenzi și opționale"))+'</div>'
+    + '<div class="fparts" style="--n:'+shown.length+'">'+shown.map(k => '<div><div class="lab">'+sub2[k]+'</div><b class="num">'+lei(r2(bal[k]))+'</b></div>').join("")+'</div>'
+    + '<div class="fsum num">'+TX("buget.dinsept","De la începutul anului")+': strânși <b>'+lei(inn)+'</b> · cheltuiți <b>'+lei(out)+'</b></div></div></section>';
 
 
   h += '<section><div class="sec-head"><div><h2>'+TX("buget.miscari","Mișcări")+'</h2><div class="sub">'+TX("buget.miscari.sub","Cea mai recentă sus.")+'</div></div></div>';
@@ -2189,13 +2265,15 @@ function viewMoney(){
   let lastM = "";
   if (rows.length) h += '<div class="ledger">' + (shownRows.length ? '' : '<div class="empty">Nicio mișcare de acest fel.</div>') + shownRows.map(r => {
     const mk = String(r.data||"").slice(0,7); let mh = "";
-    if (mk !== lastM) { lastM = mk; const mt = shownRows.filter(x => String(x.data||"").slice(0,7) === mk); const net = mt.reduce((a,x)=>a+(x.tip==="in"?+x.suma:x.tip==="out"?-x.suma:0),0);
-      mh = '<div class="lmonth"><span>'+esc(lunaLabel(mk))+'</span><span class="num '+(net>=0?'in':'out')+'">'+(net>=0?'+':'−')+lei(Math.abs(net))+'</span></div>'; }
+    if (mk !== lastM) { lastM = mk; const mt = shownRows.filter(x => String(x.data||"").slice(0,7) === mk); const mi = mt.reduce((a,x)=>a+(x.tip==="in"?+x.suma:0),0), mo = mt.reduce((a,x)=>a+(x.tip==="out"?+x.suma:0),0);
+      mh = '<div class="lmonth"><span>'+esc(lunaLabel(mk))+'</span><span class="num">'+(mi ? '<span class="in">intrat '+lei(mi)+'</span>' : '')+(mi && mo ? ' · ' : '')+(mo ? '<span class="out">ieșit '+lei(mo)+'</span>' : '')+'</span></div>'; }
     const it = r.itemId ? D.itemi.find(i=>i.id===r.itemId) : null;
     const sub = [it ? it.titlu : "", r.copilId ? kidName(r.copilId) : ""].filter(Boolean).join(" · ");
     const src = srcOf(r); const where = r.tip === "transfer" ? SURSE[src].scurt+" → "+SURSE[dstOf(r)].scurt : SURSE[src].scurt;
     const cls = r.tip === "in" ? "in" : r.tip === "out" ? "out" : "mv"; const sign = r.tip === "in" ? "+" : r.tip === "out" ? "−" : "";
-    return mh + '<div class="lrow"><span class="d num">'+esc(fmtShort(r.data))+'</span><span class="desc"><b>'+(r.bon && /^(https?:\/\/|\/)/.test(r.bon) ? '<a class="bon" href="'+esc(r.bon)+'" target="_blank" rel="noopener" title="Vezi bonul">'+esc(r.descriere || "Cheltuială")+' 🧾</a>' : esc(r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani")))+'</b>'+(cap.admin && r.nota ? '<small class="fin-nota">📝 '+esc(r.nota)+'</small>' : '')+'<small><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span>'+(sub?' '+esc(sub):'')+'</small></span><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span>'
+    const full = r.descriere || (r.tip==="in"?"Încasare":r.tip==="out"?"Cheltuială":"Mutare de bani"), sp = splitDesc(full);
+    const ttl = r.bon && /^(https?:\/\/|\/)/.test(r.bon) ? '<a class="bon" href="'+esc(r.bon)+'" target="_blank" rel="noopener" title="Vezi bonul">'+esc(sp[0])+'<span class="bon-i" aria-label="bon">'+ICON.receipt+'</span></a>' : esc(sp[0]);
+    return mh + '<div class="lrow"><span class="desc" title="'+esc(full)+'"><b>'+ttl+'</b><small>'+esc([fmtShort(r.data), sp[1], sub].filter(Boolean).join(" · "))+'</small>'+(cap.admin && r.nota ? '<small class="fin-nota">📝 '+esc(r.nota)+'</small>' : '')+'</span><span class="amtc"><span class="amt '+cls+'">'+sign+lei(r.suma)+'</span><span class="src '+(r.tip==="transfer"?"mv":src)+'">'+where+'</span></span>'
       + (cap.admin && !r.grup ? '<button class="x" aria-label="Editează" title="Editează" data-a="finEdit" data-id="'+esc(r.id)+'">'+ICON.pen+'</button>' : (r.grup ? '<button class="x" aria-label="Vezi strângerea" title="Vezi strângerea" data-a="goColl" data-id="'+esc(r.colectaId)+'">'+ICON.list+'</button>' : '<span></span>')) + '</div>';
   }).join("") + '</div>';
   return h + '</section>';
@@ -2483,7 +2561,7 @@ document.addEventListener("click", async e => {
   if (a === "closeScrim") { if (e.target === t && !pickForced) closeModal(); return; }
   if (t.tagName === "SELECT" || t.tagName === "FORM") return;
   switch (a) {
-    case "tab": if (t.dataset.k === "ghid") LS.set("fl_ghid","1"); if (t.dataset.k === "optionale") { ui.opt = ""; ui.optLuna = ""; } setTab(t.dataset.k); break;
+    case "tab": if (t.dataset.k === "ghid") LS.set("fl_ghid","1"); if (t.dataset.k === "evenimente") ui.calF = t.dataset.f || "toate"; if (t.dataset.k === "zile") { ui.calF = "zile"; t.dataset.k = "evenimente"; } if (t.dataset.k === "optionale") { ui.opt = ""; ui.optLuna = ""; } setTab(t.dataset.k); break;
     case "ghidOk": LS.set("fl_ghid","1"); render(); break;
     case "goG": syncHash("ghid/"+id); goTo("g-"+id); break;
     case "pick": openPicker(); break;
@@ -2574,6 +2652,7 @@ document.addEventListener("click", async e => {
     case "itemEdit": itemForm(id, t.dataset.sec); break;
     case "finEdit": finForm(id, t.dataset.tip); break;
     case "finF": ui.finF = t.dataset.k; render(); break;
+    case "calF": ui.calF = t.dataset.k; syncHash(); render(); break;
     case "delItem":
       if (ui.confirm !== "item"+id) { ui.confirm = "item"+id; t.textContent = "Sigur? Apasă iar"; break; }
       await write(async db => { for (const s of D.inscrieri.filter(x=>x.itemId===id)) await db.doc("inscrieri/"+s.id).delete(); for (const c of D.comentarii.filter(x=>x.itemId===id)) await db.doc("comentarii/"+c.id).delete(); await db.doc("stari/"+id).delete(); await db.doc("itemi/"+id).delete(); }, "Item șters"); closeModal(); break;
